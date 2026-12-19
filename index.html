@@ -111,6 +111,7 @@ body.land .bar nav .c1,body.land .bar nav .c2,body.land .bar b,body.land #secBtn
   <h1><em>第1課</em>史前人類如何利用環境與資源來生活？</h1>
   <div class="lessons">
     <button class="lesson" id="toSec1">史前的生活與交流</button>
+    <button class="lesson lav" id="toSec3">追尋史前文物的旅行足跡</button>
     <button class="lesson pink" id="toSec2">成為史前文化的守護者</button>
   </div>
   </div>
@@ -159,14 +160,14 @@ body.land .bar nav .c1,body.land .bar nav .c2,body.land .bar b,body.land #secBtn
 .drw{position:absolute;left:0;top:0;bottom:12px;width:var(--dw,clamp(300px,32vw,640px));display:flex;flex-direction:column;background:#fffdf9;border-radius:0 22px 22px 0;box-shadow:6px 0 24px rgba(0,0,0,.25);transform:translateX(-100%);transition:transform .35s ease,opacity .2s;z-index:5;border-radius:clamp(14px,1.6vw,28px) 22px 22px clamp(14px,1.6vw,28px)}
 .drw:not(.open){box-shadow:none}
 .drw.open{transform:none}
-.dbody{min-height:0;overflow:auto;padding:clamp(12px,1.6vh,22px) clamp(12px,1vw,20px)}
+.dbody{min-height:0;overflow:hidden;padding:clamp(12px,1.6vh,22px) clamp(12px,1vw,20px)}
 .drw:not(.open) .dbody{visibility:hidden;transition:visibility 0s .35s}
-.dbody h3{margin:0 0 10px;font-size:clamp(20px,1.6vw,30px);font-weight:900;color:#5b6b52}
-.dgrid{display:flex;flex-wrap:wrap;gap:clamp(10px,1.4vh,18px) 12px;margin-bottom:clamp(16px,3vh,40px)}
+.dbody h3{margin:0 0 calc(10px*var(--ds,.9));font-size:calc(clamp(20px,1.6vw,30px)*var(--ds,.9));font-weight:900;color:#5b6b52}
+.dgrid{display:flex;flex-wrap:wrap;gap:calc(clamp(10px,1.4vh,18px)*var(--ds,.9)) 12px;margin-bottom:calc(clamp(16px,3vh,40px)*var(--ds,.9))}
 .dgrid img{-webkit-touch-callout:none;-webkit-user-select:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-drag:none;background:#fff;border:2px solid #eadfce;border-radius:12px;padding:6px}
 .dgrid.it{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.dgrid.it img{width:100%;height:clamp(84px,15vh,170px);object-fit:contain}
-.dgrid.sk img{height:clamp(40px,6.2vh,72px);width:auto;border:0;padding:0;background:none}
+.dgrid.it img{width:100%;height:calc(clamp(84px,15vh,170px)*var(--ds,.9));object-fit:contain}
+.dgrid.sk img{height:calc(clamp(40px,6.2vh,72px)*var(--ds,.9));width:auto;border:0;padding:0;background:none}
 .dtab{position:absolute;top:clamp(150px,22vh,240px);left:100%;transform:translateY(-50%);width:44px;height:120px;border:0;border-radius:0 16px 16px 0;background:#5f9d78;color:#fff;box-shadow:4px 0 12px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .dtab svg{width:28px;height:28px;transition:transform .35s}
 .drw.open .dtab svg{transform:rotate(180deg)}
@@ -208,22 +209,39 @@ body.land .bar nav .c1,body.land .bar nav .c2,body.land .bar b,body.land #secBtn
 </section>
 
 <style>
-#sec2{flex:1;min-height:0}
+#sec2,#sec3{flex:1;min-height:0}
+#g3host{width:100%;height:100%;overflow:auto;border-radius:clamp(14px,1.6vw,28px);background:#fefdf5;box-shadow:0 8px 22px rgba(80,60,30,.15)}
+@media print{body.g3 *{visibility:hidden}}
 #g2host{width:100%;height:100%;overflow:auto;border-radius:clamp(14px,1.6vw,28px);background:#FAF7F2;box-shadow:0 8px 22px rgba(80,60,30,.15);scroll-behavior:smooth}
-body.g2 .bar nav .c1,body.g2 .bar nav .c2{display:none}
+body.g2 .bar nav .c1,body.g2 .bar nav .c2,body.g3 .bar nav .c1,body.g3 .bar nav .c2{display:none}
 </style>
 <section class="pg" id="sec2"><div class="g2scroll" id="g2host"></div></section>
+<section class="pg" id="sec3"><div id="g3host"></div></section>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50;cursor:pointer}
+.ov{position:fixed;inset:0;background:rgba(60,50,40,.45);display:none;align-items:center;justify-content:center;z-index:50}
 .ov.on{display:flex}
-.ball{width:min(46vh,46vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 18%,#f5d98c 45%,#d9a93a 100%);box-shadow:inset 0 -12px 24px rgba(0,0,0,.18),0 16px 40px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#4a3300}
-.ball b{font-size:min(22vh,22vw);line-height:1;font-variant-numeric:tabular-nums}
-.ball span{font-size:min(4vh,4vw);font-weight:700}
+.lot-card{position:relative;width:min(700px,92vw);background:#fffbf3;border:6px solid #e8dfd0;border-radius:44px;box-shadow:0 20px 50px rgba(0,0,0,.3);padding:clamp(28px,5vh,48px) clamp(24px,4vw,48px) clamp(26px,4vh,40px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,3vh,28px);color:#4a3f35}
+.lot-card h2{margin:0;font-size:clamp(24px,2.4vw,34px);font-weight:900;display:flex;align-items:center;gap:.4em}
+.lot-x{position:absolute;top:18px;right:18px;width:54px;height:54px;border-radius:50%;border:3px solid #ddd0bb;background:#fffbf3;color:#6b5a4c;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lot-x svg{width:24px;height:24px}
+.ball{width:min(260px,34vh);aspect-ratio:1;border-radius:50%;background:#74508f;color:#fff;display:flex;align-items:center;justify-content:center}
+.ball b{font-size:min(140px,18vh);line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
 .ball.roll{animation:wob .12s infinite alternate}.ball.hit{animation:hit .5s}
-@keyframes wob{to{transform:rotate(6deg) scale(1.03)}}@keyframes hit{50%{transform:scale(1.12)}}
+.lot-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.lot-btns button{border-radius:999px;padding:.55em 1.5em;font-size:clamp(20px,1.8vw,28px);font-weight:900;cursor:pointer;border:3px solid #6b5a4c}
+#lotGo{background:#6b5a4c;color:#fff}#lotGo:disabled{opacity:.5;cursor:default}
+#lotReset{background:#fff;color:#4a3f35}
+.lot-note{margin:0;color:#8b7d6b;font-weight:800;font-size:clamp(15px,1.2vw,19px)}
+@keyframes wob{to{transform:rotate(6deg) scale(1.03)}}@keyframes hit{50%{transform:scale(1.1)}}
 </style>
-<div class="ov" id="ov" title="點一下關閉"><div class="ball" id="ball"><b id="num">?</b><span>號</span></div></div>
+<div class="ov" id="ov"><div class="lot-card" role="dialog" aria-label="抽籤">
+  <button class="lot-x" id="lotX" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <h2><span aria-hidden="true">🎲</span>抽籤（1～20 號）</h2>
+  <div class="ball" id="ball"><b id="num">?</b></div>
+  <div class="lot-btns"><button id="lotGo">抽一個！</button><button id="lotReset">↺ 全部重來</button></div>
+  <p class="lot-note" id="lotNote">抽過的號碼不會再抽到</p>
+</div></div>
 
 <style>
 .lb{position:fixed;inset:0;z-index:70;background:rgba(20,16,12,.85);display:none;align-items:center;justify-content:center;cursor:pointer;padding:3vh 3vw}
@@ -241,13 +259,13 @@ body.g2 .bar nav .c1,body.g2 .bar nav .c2{display:none}
 .icard .tip{font-size:clamp(16px,1.25vw,24px);color:var(--soft)}
 .icard button{margin-top:.6em;min-height:60px;border:0;border-radius:999px;background:#5f9d78;color:#fff;font-weight:900;font-size:clamp(22px,1.8vw,32px);padding:0 1.6em;box-shadow:0 4px 0 #3f7a5a}
 .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.dhead b{font-size:clamp(20px,1.6vw,30px);color:#7a4e1e}
+.dhead b{font-size:calc(clamp(20px,1.6vw,30px)*var(--ds,.9));color:#7a4e1e}
 .dhead button{min-height:40px;border:2px solid #eadfce;background:#fff;border-radius:999px;padding:0 14px;font-weight:900;color:#7a6a58}
 .drow{display:flex;align-items:center;gap:10px}
 .drow .chk{flex:1}
 .skip{flex:none;margin:0;width:44px;height:44px;border:2px solid #eadfce;border-radius:50%;background:#fff;color:#b0a290;display:flex;align-items:center;justify-content:center;opacity:.7}
 .skip svg{width:22px;height:22px}
-.chk{width:100%;min-height:54px;border:0;border-radius:14px;background:#5f9d78;box-shadow:0 4px 0 #3f7a5a!important;color:#fff;font-weight:900;font-size:clamp(18px,1.4vw,26px);box-shadow:0 4px 0 #563a6c}
+.chk{width:100%;min-height:calc(54px*var(--ds,.9));border:0;border-radius:14px;background:#5f9d78;box-shadow:0 4px 0 #3f7a5a!important;color:#fff;font-weight:900;font-size:clamp(18px,1.4vw,26px);box-shadow:0 4px 0 #563a6c}
 .res{display:none;margin:10px 0 0;font-weight:900;font-size:clamp(16px,1.2vw,22px);text-align:center;min-height:1.5em}
 .back{transform-box:fill-box;transform-origin:center;transform:scaleX(0);transition:transform .25s ease-in;cursor:pointer}
 .back rect.bk{fill:#eaf2fa;stroke:#a9c4dc;stroke-width:4}
@@ -282,6 +300,2262 @@ body.g2 .bar nav .c1,body.g2 .bar nav .c2{display:none}
     <button id="goMission">開始任務</button>
   </div>
 </div></div>
+<!--G3--><template id="g3tpl"><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Zen Maru Gothic,Noto Sans TC,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}.g3body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-5{bottom:1.25rem}.left-0{left:0}.right-0{right:0}.right-5{right:1.25rem}.top-0{top:0}.z-10{z-index:10}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-top:.5rem;margin-bottom:.5rem}.my-3{margin-top:.75rem;margin-bottom:.75rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mr-1{margin-right:.25rem}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-24{height:6rem}.h-28{height:7rem}.h-32{height:8rem}.h-52{height:13rem}.h-60{height:15rem}.h-72{height:18rem}.h-80{height:20rem}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.min-h-\[120px\]{min-height:120px}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-40{width:10rem}.w-60{width:15rem}.w-72{width:18rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-6xl{max-width:72rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.shrink-0{flex-shrink:0}.origin-center{transform-origin:center}.translate-x-full{--tw-translate-x:100%}.transform,.translate-x-full{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-t-xl{border-top-left-radius:.75rem;border-top-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.border-amber-600{--tw-border-opacity:1;border-color:rgb(217 119 6/var(--tw-border-opacity,1))}.border-coral-main{--tw-border-opacity:1;border-color:rgb(249 115 22/var(--tw-border-opacity,1))}.border-cream-gold{--tw-border-opacity:1;border-color:rgb(253 224 71/var(--tw-border-opacity,1))}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-jade-main{--tw-border-opacity:1;border-color:rgb(22 163 74/var(--tw-border-opacity,1))}.border-ocean-main{--tw-border-opacity:1;border-color:rgb(2 132 199/var(--tw-border-opacity,1))}.border-red-600{--tw-border-opacity:1;border-color:rgb(220 38 38/var(--tw-border-opacity,1))}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-stone-400{--tw-border-opacity:1;border-color:rgb(168 162 158/var(--tw-border-opacity,1))}.border-stone-800{--tw-border-opacity:1;border-color:rgb(41 37 36/var(--tw-border-opacity,1))}.border-stone-800\/20{border-color:rgba(41,37,36,.2)}.border-stone-800\/30{border-color:rgba(41,37,36,.3)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-coral-light{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-coral-light\/50{background-color:rgba(255,237,213,.5)}.bg-coral-light\/80{background-color:rgba(255,237,213,.8)}.bg-coral-main{--tw-bg-opacity:1;background-color:rgb(249 115 22/var(--tw-bg-opacity,1))}.bg-cream-bg{--tw-bg-opacity:1;background-color:rgb(254 253 245/var(--tw-bg-opacity,1))}.bg-cream-gold{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.bg-cream-light{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.bg-cream-light\/50{background-color:hsla(55,97%,88%,.5)}.bg-cream-light\/60{background-color:hsla(55,97%,88%,.6)}.bg-cream-light\/70{background-color:hsla(55,97%,88%,.7)}.bg-cream-light\/95{background-color:hsla(55,97%,88%,.95)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-jade-light{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-jade-light\/50{background-color:rgba(220,252,231,.5)}.bg-jade-light\/70{background-color:rgba(220,252,231,.7)}.bg-jade-main{--tw-bg-opacity:1;background-color:rgb(22 163 74/var(--tw-bg-opacity,1))}.bg-jade-teal{--tw-bg-opacity:1;background-color:rgb(13 148 136/var(--tw-bg-opacity,1))}.bg-ocean-light{--tw-bg-opacity:1;background-color:rgb(186 230 253/var(--tw-bg-opacity,1))}.bg-ocean-light\/40{background-color:rgba(186,230,253,.4)}.bg-ocean-light\/50{background-color:rgba(186,230,253,.5)}.bg-ocean-light\/60{background-color:rgba(186,230,253,.6)}.bg-ocean-light\/70{background-color:rgba(186,230,253,.7)}.bg-ocean-main{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-100\/80{background-color:rgba(243,232,255,.8)}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-sky-200{--tw-bg-opacity:1;background-color:rgb(186 230 253/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-slate-700\/60{background-color:rgba(51,65,85,.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23/var(--tw-bg-opacity,1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244/var(--tw-bg-opacity,1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228/var(--tw-bg-opacity,1))}.bg-stone-900{--tw-bg-opacity:1;background-color:rgb(28 25 23/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-cream-light{--tw-gradient-from:#fef9c3 var(--tw-gradient-from-position);--tw-gradient-to:hsla(55,97%,88%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-ocean-light{--tw-gradient-from:#bae6fd var(--tw-gradient-from-position);--tw-gradient-to:rgba(186,230,253,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-100{--tw-gradient-from:#e0f2fe var(--tw-gradient-from-position);--tw-gradient-to:rgba(224,242,254,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-200{--tw-gradient-from:#bae6fd var(--tw-gradient-from-position);--tw-gradient-to:rgba(186,230,253,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-cream-light{--tw-gradient-to:hsla(55,97%,88%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fef9c3 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-white{--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#fff var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-amber-100{--tw-gradient-to:#fef3c7 var(--tw-gradient-to-position)}.to-jade-light{--tw-gradient-to:#dcfce7 var(--tw-gradient-to-position)}.to-ocean-main\/30{--tw-gradient-to:rgba(2,132,199,.3) var(--tw-gradient-to-position)}.to-orange-100{--tw-gradient-to:#ffedd5 var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pl-5{padding-left:1.25rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Zen Maru Gothic,Noto Sans TC,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3/var(--tw-text-opacity,1))}.text-coral-dark{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-cream-gold{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-jade-dark{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-jade-main{--tw-text-opacity:1;color:rgb(22 163 74/var(--tw-text-opacity,1))}.text-ocean-dark{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158/var(--tw-text-opacity,1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108/var(--tw-text-opacity,1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78/var(--tw-text-opacity,1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60/var(--tw-text-opacity,1))}.text-stone-800{--tw-text-opacity:1;color:rgb(41 37 36/var(--tw-text-opacity,1))}.text-stone-900{--tw-text-opacity:1;color:rgb(28 25 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-coral-main{text-decoration-color:#f97316}.decoration-wavy{text-decoration-style:wavy}.opacity-40{opacity:.4}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-\[0_0_12px_\#34d399\]{--tw-shadow:0 0 12px #34d399;--tw-shadow-colored:0 0 12px var(--tw-shadow-color)}.shadow-\[0_0_12px_\#34d399\],.shadow-\[0_0_12px_\#38bdf8\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_12px_\#38bdf8\]{--tw-shadow:0 0 12px #38bdf8;--tw-shadow-colored:0 0 12px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.drop-shadow-\[2px_2px_0px_\#292524\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[2px_2px_0px_\#292524\]{--tw-drop-shadow:drop-shadow(2px 2px 0px #292524)}.drop-shadow-lg{--tw-drop-shadow:drop-shadow(0 10px 8px rgba(0,0,0,.04)) drop-shadow(0 4px 3px rgba(0,0,0,.1))}.drop-shadow-lg,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-150,.transition-transform{transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-cream-gold ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.selection\:bg-cream-gold ::selection{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.selection\:bg-cream-gold::-moz-selection{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.selection\:bg-cream-gold::selection{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.hover\:-translate-y-1:hover{--tw-translate-y:-0.25rem;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-coral-light:hover{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.hover\:bg-cream-gold:hover{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.hover\:bg-cream-gold\/40:hover{background-color:rgba(253,224,71,.4)}.hover\:bg-cream-light:hover{--tw-bg-opacity:1;background-color:rgb(254 249 195/var(--tw-bg-opacity,1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.hover\:bg-jade-light:hover{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.hover\:bg-ocean-light:hover{--tw-bg-opacity:1;background-color:rgb(186 230 253/var(--tw-bg-opacity,1))}.hover\:bg-orange-400:hover{--tw-bg-opacity:1;background-color:rgb(251 146 60/var(--tw-bg-opacity,1))}.hover\:bg-purple-100:hover{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.hover\:bg-yellow-300:hover{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.hover\:opacity-80:hover{opacity:.8}.focus\:bg-cream-gold\/30:focus{background-color:rgba(253,224,71,.3)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:cursor-grabbing:active{cursor:grabbing}@media (min-width:640px){.sm\:col-span-4{grid-column:span 4/span 4}.sm\:col-span-8{grid-column:span 8/span 8}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:hidden{display:none}.sm\:h-36{height:9rem}.sm\:h-64{height:16rem}.sm\:h-80{height:20rem}.sm\:h-96{height:24rem}.sm\:w-80{width:20rem}.sm\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:.5rem}.sm\:gap-3{gap:.75rem}.sm\:p-10{padding:2.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-8{padding-top:2rem;padding-bottom:2rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:col-span-4{grid-column:span 4/span 4}.md\:inline{display:inline}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}.lg\:col-span-6{grid-column:span 6/span 6}.lg\:col-span-7{grid-column:span 7/span 7}.lg\:inline{display:inline}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}}
+
+    .g3body {
+      background-color: #fefdf5;
+      background-image: radial-gradient(#fde047 1.2px, transparent 1.2px), radial-gradient(#bae6fd 1.2px, #fefdf5 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #292524;
+      overflow-x: hidden;
+    }
+
+    /* 手繪繪本卡片質感 */
+    .storybook-card {
+      background: #ffffff;
+      border: 4px solid #292524;
+      box-shadow: 6px 6px 0px #292524;
+      border-radius: 28px;
+    }
+
+    .storybook-btn {
+      border: 3px solid #292524;
+      box-shadow: 4px 4px 0px #292524;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .storybook-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #292524;
+    }
+    .storybook-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #292524;
+    }
+
+    /* 動畫效果 */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+    .animate-bob {
+      animation: floatBob 3s ease-in-out infinite;
+    }
+
+    @keyframes jadeShine {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(22, 163, 74, 0.7)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 18px rgba(13, 148, 136, 1)); transform: scale(1.06); }
+    }
+    .jade-glow {
+      animation: jadeShine 2s infinite ease-in-out;
+    }
+
+    @keyframes waveFlow {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-16px); }
+      100% { transform: translateX(0); }
+    }
+    .wave-anim {
+      animation: waveFlow 4s ease-in-out infinite;
+    }
+
+    @keyframes laserSweep {
+      0% { top: 5%; opacity: 0.9; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 5%; opacity: 0.9; }
+    }
+    .laser-beam {
+      animation: laserSweep 1.5s ease-in-out infinite;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    /* 自訂大尺寸無障礙滑桿 */
+    input[type=range].big-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+    }
+    input[type=range].big-slider::-webkit-slider-runnable-track {
+      height: 16px;
+      background: #dcfce7;
+      border: 3px solid #292524;
+      border-radius: 999px;
+    }
+    input[type=range].big-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 34px;
+      width: 34px;
+      border-radius: 50%;
+      background: #16a34a;
+      border: 3px solid #292524;
+      box-shadow: 2px 2px 0 #292524;
+      cursor: pointer;
+      margin-top: -12px;
+    }
+
+    /* 列印一頁式榮譽證書專用樣式 */
+    @media print {
+      .g3body * {
+        visibility: hidden !important;
+      }
+      #printable-certificate, #printable-certificate * {
+        visibility: visible !important;
+      }
+      #printable-certificate {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+        border: 8px double #16a34a !important;
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  
+.g3body{min-height:100%}</style><div class="g3body font-sans text-lg selection:bg-cream-gold">
+
+  <!-- ===================================================================== -->
+  <!-- 1. 常駐頂部狀態列與導覽 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-cream-light/95 backdrop-blur border-b-4 border-stone-800 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      
+      <!-- 左側：回首頁與關卡標題 -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="__g3.navigateTo('home')" class="storybook-btn bg-white hover:bg-cream-gold px-3.5 py-2 rounded-2xl font-black text-base flex items-center gap-1.5" aria-label="回到首頁">
+          <span>🏠</span>
+          <span class="hidden sm:inline">回首頁</span>
+        </button>
+        <div class="bg-jade-main text-white border-2 border-stone-800 px-3 py-1.5 rounded-2xl font-black text-sm sm:text-base">
+          目前位置：<span id="header-view-name">探險起點</span>
+        </div>
+      </div>
+
+      <!-- 中央：4枚考古徽章收集槽 -->
+      <div class="flex items-center gap-1.5 sm:gap-2 bg-white border-3 border-stone-800 px-3 py-1.5 rounded-2xl">
+        <span class="text-xs sm:text-sm font-black text-stone-700 mr-1 hidden md:inline">徽章盒：</span>
+        <button onclick="__g3.navigateTo('task1')" id="top-badge-1" title="任務一：尋玉小尖兵" class="px-2 py-1 rounded-xl border-2 border-dashed border-stone-400 bg-stone-100 text-stone-400 text-xs sm:text-sm font-black flex items-center gap-1 transition">
+          <span>🏔️</span><span class="hidden lg:inline">尋玉小尖兵</span>
+        </button>
+        <button onclick="__g3.navigateTo('task2')" id="top-badge-2" title="任務二：海上航行家" class="px-2 py-1 rounded-xl border-2 border-dashed border-stone-400 bg-stone-100 text-stone-400 text-xs sm:text-sm font-black flex items-center gap-1 transition">
+          <span>⛵</span><span class="hidden lg:inline">海上航行家</span>
+        </button>
+        <button onclick="__g3.navigateTo('task3')" id="top-badge-3" title="任務三：考古科學家" class="px-2 py-1 rounded-xl border-2 border-dashed border-stone-400 bg-stone-100 text-stone-400 text-xs sm:text-sm font-black flex items-center gap-1 transition">
+          <span>🔬</span><span class="hidden lg:inline">考古科學家</span>
+        </button>
+        <button onclick="__g3.navigateTo('task4')" id="top-badge-4" title="任務四：史前時尚達人" class="px-2 py-1 rounded-xl border-2 border-dashed border-stone-400 bg-stone-100 text-stone-400 text-xs sm:text-sm font-black flex items-center gap-1 transition">
+          <span>💎</span><span class="hidden lg:inline">史前時尚達人</span>
+        </button>
+      </div>
+
+      <!-- 右側：進度與教師模式按鈕 -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex flex-col items-end mr-1">
+          <span id="header-progress-text" class="text-xs font-black text-jade-dark">進度 0/4</span>
+          <div class="w-20 h-2.5 bg-stone-200 border border-stone-800 rounded-full overflow-hidden">
+            <div id="header-progress-bar" class="h-full bg-jade-main transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+        <button onclick="__g3.toggleTeacherDrawer(true)" class="storybook-btn bg-coral-main hover:bg-orange-400 text-white px-3.5 py-2 rounded-2xl font-black text-sm sm:text-base flex items-center gap-1.5">
+          <span>👩‍🏫</span>
+          <span>教師模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 提示氣泡通知 (無障礙且不阻斷操作) -->
+  <div id="toast-banner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-stone-900 text-white border-4 border-cream-gold px-5 py-3.5 rounded-3xl shadow-2xl flex items-center gap-3 no-print">
+    <span id="toast-emoji" class="text-3xl">🎉</span>
+    <span id="toast-text" class="font-bold text-base leading-snug"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 教師模式抽屜面板 (Teacher Drawer) -->
+  <!-- ===================================================================== -->
+  <div id="teacher-drawer-backdrop" onclick="__g3.toggleTeacherDrawer(false)" class="fixed inset-0 bg-black/50 z-50 hidden no-print"></div>
+  <aside id="teacher-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-cream-bg border-l-4 border-stone-800 z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto p-6 space-y-6 no-print">
+    <div class="flex items-center justify-between border-b-4 border-stone-800 pb-4">
+      <div class="flex items-center gap-2">
+        <span class="text-3xl">👩‍🏫</span>
+        <h2 class="text-2xl font-black text-stone-800">教師教學控制面板</h2>
+      </div>
+      <button onclick="__g3.toggleTeacherDrawer(false)" class="storybook-btn bg-white px-3 py-1.5 rounded-xl font-black text-base">✕ 關閉</button>
+    </div>
+
+    <!-- 快捷操作區 -->
+    <div class="bg-white border-3 border-stone-800 rounded-2xl p-4 space-y-3">
+      <h3 class="font-black text-lg text-ocean-dark">🛠️ 課堂操作工具</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <button id="toggle-answers-btn" onclick="__g3.toggleTeacherAnswers()" class="storybook-btn bg-cream-gold px-3 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-1.5">
+          <span>👁️</span> <span id="toggle-answers-label">顯示各關解答</span>
+        </button>
+        <button onclick="__g3.toggleFullScreen()" class="storybook-btn bg-ocean-light px-3 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-1.5">
+          <span>🖥️</span> <span>切換全螢幕投影</span>
+        </button>
+      </div>
+      <button onclick="__g3.confirmResetProgress()" class="w-full storybook-btn bg-coral-light text-coral-dark px-3 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-1.5">
+        <span>🔄</span> <span>重設所有任務進度與徽章</span>
+      </button>
+      <div id="reset-confirm-bar" class="hidden bg-red-100 border-2 border-red-600 rounded-xl p-3 text-sm font-bold text-red-900 flex items-center justify-between gap-2">
+        <span>確定要清除所有學生進度嗎？</span>
+        <div class="flex gap-2">
+          <button onclick="__g3.executeResetProgress()" class="bg-red-600 text-white px-3 py-1 rounded-lg font-black">確定重設</button>
+          <button onclick="__g3.cancelResetProgress()" class="bg-white border border-stone-400 px-2.5 py-1 rounded-lg">取消</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速關卡跳轉 -->
+    <div class="bg-white border-3 border-stone-800 rounded-2xl p-4 space-y-3">
+      <h3 class="font-black text-lg text-jade-dark">🧭 快速跳轉關卡</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button onclick="__g3.navigateTo('home'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-cream-light py-2 px-2 rounded-xl font-black text-sm">🏠 首頁</button>
+        <button onclick="__g3.navigateTo('task1'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-jade-light py-2 px-2 rounded-xl font-black text-sm">🏔️ 任務一：地質</button>
+        <button onclick="__g3.navigateTo('task2'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-ocean-light py-2 px-2 rounded-xl font-black text-sm">⛵ 任務二：航海</button>
+        <button onclick="__g3.navigateTo('task3'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-purple-100 py-2 px-2 rounded-xl font-black text-sm">🔬 任務三：鑑識</button>
+        <button onclick="__g3.navigateTo('task4'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-coral-light py-2 px-2 rounded-xl font-black text-sm">💎 任務四：市集</button>
+        <button onclick="__g3.navigateTo('final'); __g3.toggleTeacherDrawer(false)" class="storybook-btn bg-cream-gold py-2 px-2 rounded-xl font-black text-sm">🏆 最終挑戰</button>
+      </div>
+    </div>
+
+    <!-- 解答速查區 (預設隱藏，點擊顯示解答後出現) -->
+    <div id="teacher-answers-panel" class="hidden bg-amber-50 border-3 border-amber-600 rounded-2xl p-4 space-y-2 text-sm">
+      <h3 class="font-black text-base text-amber-900">🔑 各任務參考解答</h3>
+      <ul class="list-disc pl-5 space-y-1.5 text-stone-800 font-bold">
+        <li><strong>任務一：</strong>地圖點選「花蓮壽豐豐田（花東縱谷）」；選擇題選「深部變質形成閃玉，再經板塊擠壓抬升與侵蝕露出」。</li>
+        <li><strong>任務二：</strong>跨海方式選「B（史前航海與群體間接交換）」；深度思考選「不一定，常透過多站間接轉手交換」。</li>
+        <li><strong>任務三：</strong>依序放入三張線索卡；選擇題選「B（結合礦物化學分析、地質與考古脈絡）」。</li>
+        <li><strong>任務四：</strong>完成新石器與鐵器時代換裝 + 兩次成功交換；深度思考選「受技術、海外交流、審美與社會需求影響」。</li>
+        <li><strong>最終挑戰：</strong>1.花蓮縣壽豐鄉豐田 / 2.史前航海與間接交換 / 3.多群體接力轉手 / 4.礦物化學分析結合考古證據 / 5.反映海外貿易與技術交流。</li>
+      </ul>
+    </div>
+
+    <!-- 教學重點與全班討論探究問題 -->
+    <div class="bg-white border-3 border-stone-800 rounded-2xl p-4 space-y-3 text-sm">
+      <h3 class="font-black text-lg text-coral-dark">💬 教學重點與全班探究提問</h3>
+      <div class="space-y-2.5 text-stone-700 leading-relaxed">
+        <div class="p-2.5 bg-jade-light/50 rounded-xl">
+          <strong class="text-jade-dark block">1. 區分「形成」與「抬升」：</strong>
+          玉石是在地底深處經歷漫長熱液變質作用形成，後來才因板塊碰撞擠壓而抬升至地表附近，並非一瞬間撞出來的。
+        </div>
+        <div class="p-2.5 bg-ocean-light/50 rounded-xl">
+          <strong class="text-ocean-dark block">2. 區分「證據」與「推論」：</strong>
+          「東南亞遺址出土與豐田玉化學成分相符的玉器」是科學證據；「透過南島航海網路與群體間接交換傳播」則是合理的考古推論。
+        </div>
+        <div class="p-2.5 bg-coral-light/50 rounded-xl">
+          <strong class="text-coral-dark block">3. 材料文化的重疊與多元：</strong>
+          鐵器時代玻璃與瑪瑙盛行，代表海外貿易網擴大與工藝技術引進，但不同飾品材料的使用時間有重疊，並非一夕取代。
+        </div>
+        <div class="p-2.5 bg-cream-light rounded-xl border border-amber-300">
+          <strong class="text-stone-900 block">🗣️ 全班共學討論題：</strong>
+          「如果今天你在校園裡撿到一顆外國糖果的包裝紙，你要怎麼推理它是怎麼來到這裡的？這跟考古學家研究臺灣玉有什麼相似之處？」
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- 主舞台容器 -->
+  <!-- ===================================================================== -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- =================================================================== -->
+    <!-- 視圖 0：首頁（史前玉石探險啟動！） -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- 繪本封面主視覺 -->
+      <div class="storybook-card bg-gradient-to-b from-ocean-light via-cream-light to-jade-light p-6 sm:p-10 relative overflow-hidden">
+        <!-- 背景海浪 SVG -->
+        <svg viewBox="0 0 1200 180" class="absolute bottom-0 left-0 w-full h-28 sm:h-36 pointer-events-none wave-anim" preserveAspectRatio="none">
+          <path d="M0,60 C200,130 400,10 600,70 C800,130 1000,20 1200,60 L1200,180 L0,180 Z" fill="#0284c7" opacity="0.28"/>
+          <path d="M0,95 C250,30 450,140 700,85 C950,30 1100,110 1200,90 L1200,180 L0,180 Z" fill="#0284c7" opacity="0.45"/>
+        </svg>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- 左側標題與行動按鈕 -->
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-white border-3 border-stone-800 px-4 py-1.5 rounded-full font-black text-sm sm:text-base text-jade-dark shadow-sm">
+              <span>🧭</span>
+              <span>國小社會探究式互動課 • 穿越南島的千年寶藏</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-stone-900 leading-tight tracking-tight">
+              臺灣玉的<br class="sm:hidden" /><span class="text-jade-main drop-shadow-[2px_2px_0px_#292524]">海上冒險！</span>
+            </h1>
+            <p class="text-xl sm:text-2xl font-black text-ocean-dark bg-white/80 inline-block px-4 py-2 rounded-2xl border-2 border-stone-800">
+              「3000 年前的玉石，究竟如何旅行到東南亞？」
+            </p>
+            <p class="text-base sm:text-lg text-stone-800 font-bold leading-relaxed">
+              嗨！小小考古探險家！我是玉石精靈<strong class="text-jade-dark underline decoration-wavy decoration-coral-main">「玉寶寶」</strong>。快背起放大鏡與探險筆記，跟我一起解開花蓮豐田玉跨越海洋的千年謎題吧！
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-4">
+              <button onclick="__g3.navigateTo('task1')" class="storybook-btn bg-jade-main hover:bg-green-500 text-white text-xl sm:text-2xl font-black px-8 py-4 rounded-3xl flex items-center gap-3">
+                <span>🚀 開始探險！</span>
+              </button>
+              <button onclick="__g3.navigateTo('final')" class="storybook-btn bg-cream-gold hover:bg-yellow-300 text-stone-900 text-lg font-black px-6 py-4 rounded-3xl flex items-center gap-2">
+                <span>🏆 榮譽證書室</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 右側原創 SVG 插畫：玉寶寶站在臺灣地圖上，搭配帆船、放大鏡、玉玦 -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-72 h-72 sm:w-80 sm:h-80 animate-bob">
+              <svg viewBox="0 0 320 320" class="w-full h-full drop-shadow-lg" role="img" aria-label="玉石精靈玉寶寶站在臺灣地圖上">
+                <!-- 太陽與雲朵 -->
+                <circle cx="55" cy="52" r="24" fill="#fde047" stroke="#292524" stroke-width="3"/>
+                <path d="M235 48 Q248 32 265 42 Q282 32 292 48 Q302 58 288 64 L235 64 Q222 58 235 48 Z" fill="#ffffff" stroke="#292524" stroke-width="2.5"/>
+
+                <!-- 遠方史前雙體帆船 -->
+                <g transform="translate(232, 115)">
+                  <path d="M-24 14 L24 14 L18 24 L-18 24 Z" fill="#f97316" stroke="#292524" stroke-width="2.5"/>
+                  <line x1="0" y1="-22" x2="0" y2="14" stroke="#292524" stroke-width="3"/>
+                  <path d="M2 -20 Q22 -4 18 10 L2 10 Z" fill="#fef9c3" stroke="#292524" stroke-width="2.5"/>
+                </g>
+
+                <!-- 漂浮的考古放大鏡與人獸形玉玦 -->
+                <g transform="translate(42, 120) rotate(-15)">
+                  <circle cx="24" cy="24" r="18" fill="#bae6fd" stroke="#292524" stroke-width="3.5"/>
+                  <circle cx="19" cy="19" r="5" fill="#ffffff" opacity="0.8"/>
+                  <rect x="20" y="42" width="8" height="24" rx="4" fill="#f97316" stroke="#292524" stroke-width="3"/>
+                </g>
+                <g transform="translate(248, 195) rotate(12)">
+                  <path d="M20 4 A18 18 0 1 0 28 6" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M20 4 A18 18 0 1 0 28 6" fill="none" stroke="#292524" stroke-width="2"/>
+                </g>
+
+                <!-- 可愛手繪臺灣島底座 -->
+                <g transform="translate(85, 165)">
+                  <path d="M62 12 C88 8 104 42 96 86 C88 118 74 138 64 142 C52 132 42 102 44 65 C46 32 52 16 62 12 Z" fill="#86efac" stroke="#292524" stroke-width="4"/>
+                  <!-- 花蓮豐田發光點 -->
+                  <circle cx="84" cy="64" r="10" fill="#fde047" stroke="#292524" stroke-width="2.5" class="jade-glow"/>
+                </g>
+
+                <!-- 主角：玉石精靈「玉寶寶」 -->
+                <g transform="translate(105, 52)">
+                  <!-- 圓滾滾青綠色結晶身體 -->
+                  <path d="M55 20 L88 45 L95 95 L72 126 L38 126 L15 95 L22 45 Z" fill="#16a34a" stroke="#292524" stroke-width="4" stroke-linejoin="round"/>
+                  <!-- 晶體高光面 -->
+                  <path d="M55 20 L88 45 L62 58 L35 42 Z" fill="#4ade80" opacity="0.7"/>
+                  <!-- 頭頂探險小草芽/礦石角 -->
+                  <path d="M55 20 Q45 2 32 10 Q42 22 55 20" fill="#fde047" stroke="#292524" stroke-width="2.5"/>
+                  <path d="M55 20 Q68 2 80 12 Q68 22 55 20" fill="#4ade80" stroke="#292524" stroke-width="2.5"/>
+                  <!-- 可愛大眼睛 -->
+                  <circle cx="42" cy="72" r="7" fill="#292524"/>
+                  <circle cx="44" cy="69" r="2.5" fill="#ffffff"/>
+                  <circle cx="70" cy="72" r="7" fill="#292524"/>
+                  <circle cx="72" cy="69" r="2.5" fill="#ffffff"/>
+                  <!-- 腮紅與開心笑容 -->
+                  <ellipse cx="30" cy="82" rx="6" ry="3.5" fill="#f97316" opacity="0.75"/>
+                  <ellipse cx="82" cy="82" rx="6" ry="3.5" fill="#f97316" opacity="0.75"/>
+                  <path d="M48 84 Q56 95 64 84" fill="none" stroke="#292524" stroke-width="3.5" stroke-linecap="round"/>
+                  <!-- 小手手揮舞 -->
+                  <path d="M16 78 Q0 68 6 58" fill="none" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M94 78 Q112 68 106 58" fill="none" stroke="#292524" stroke-width="4" stroke-linecap="round"/>
+                  <!-- 小腳丫 -->
+                  <ellipse cx="44" cy="130" rx="9" ry="5" fill="#0d9488" stroke="#292524" stroke-width="3"/>
+                  <ellipse cx="68" cy="130" rx="9" ry="5" fill="#0d9488" stroke="#292524" stroke-width="3"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 四大探索任務卡片網格 -->
+      <div class="space-y-4">
+        <h2 class="text-2xl sm:text-3xl font-black text-stone-900 flex items-center gap-2">
+          <span>🗺️</span>
+          <span>四大考古探險任務（點擊卡片即可出發！）</span>
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- 任務一卡片 -->
+          <div onclick="__g3.navigateTo('task1')" class="storybook-card bg-jade-light/70 hover:bg-jade-light p-5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-jade-main text-white border-2 border-stone-800 px-3 py-1 rounded-xl font-black text-sm">任務一</span>
+                <span id="home-card-status-1" class="text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-stone-800">未完成</span>
+              </div>
+              <div class="text-4xl mb-2">🏔️</div>
+              <h3 class="text-xl font-black text-stone-900 mb-1.5">板塊擠壓模擬器與玉石圖鑑</h3>
+              <p class="text-sm text-stone-700 font-bold">觀察花蓮豐田玉的地質故事，找出臺灣玉的故鄉！</p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-stone-800/20 flex items-center justify-between text-sm font-black text-jade-dark">
+              <span>徽章：尋玉小尖兵</span>
+              <span>出發 ➔</span>
+            </div>
+          </div>
+
+          <!-- 任務二卡片 -->
+          <div onclick="__g3.navigateTo('task2')" class="storybook-card bg-ocean-light/70 hover:bg-ocean-light p-5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-ocean-main text-white border-2 border-stone-800 px-3 py-1 rounded-xl font-black text-sm">任務二</span>
+                <span id="home-card-status-2" class="text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-stone-800">未完成</span>
+              </div>
+              <div class="text-4xl mb-2">⛵</div>
+              <h3 class="text-xl font-black text-stone-900 mb-1.5">環南海流通互動地圖</h3>
+              <p class="text-sm text-stone-700 font-bold">駕駛史前雙體帆船，探索玉器如何跨海傳播！</p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-stone-800/20 flex items-center justify-between text-sm font-black text-ocean-dark">
+              <span>徽章：海上航行家</span>
+              <span>出發 ➔</span>
+            </div>
+          </div>
+
+          <!-- 任務三卡片 -->
+          <div onclick="__g3.navigateTo('task3')" class="storybook-card bg-purple-100/80 hover:bg-purple-100 p-5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-purple-600 text-white border-2 border-stone-800 px-3 py-1 rounded-xl font-black text-sm">任務三</span>
+                <span id="home-card-status-3" class="text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-stone-800">未完成</span>
+              </div>
+              <div class="text-4xl mb-2">🔬</div>
+              <h3 class="text-xl font-black text-stone-900 mb-1.5">電子微探儀科學鑑識室</h3>
+              <p class="text-sm text-stone-700 font-bold">用科學分析幫玉石做鑑定，破案東南亞玉器來源！</p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-stone-800/20 flex items-center justify-between text-sm font-black text-purple-900">
+              <span>徽章：考古科學家</span>
+              <span>出發 ➔</span>
+            </div>
+          </div>
+
+          <!-- 任務四卡片 -->
+          <div onclick="__g3.navigateTo('task4')" class="storybook-card bg-coral-light/80 hover:bg-coral-light p-5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="bg-coral-main text-white border-2 border-stone-800 px-3 py-1 rounded-xl font-black text-sm">任務四</span>
+                <span id="home-card-status-4" class="text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-stone-800">未完成</span>
+              </div>
+              <div class="text-4xl mb-2">💎</div>
+              <h3 class="text-xl font-black text-stone-900 mb-1.5">鐵器時代時尚換裝與市集</h3>
+              <p class="text-sm text-stone-700 font-bold">幫史前居民換裝，體驗以物易物換玻璃與瑪瑙！</p>
+            </div>
+            <div class="mt-4 pt-3 border-t-2 border-stone-800/20 flex items-center justify-between text-sm font-black text-coral-dark">
+              <span>徽章：史前時尚達人</span>
+              <span>出發 ➔</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 視圖 1：任務一（板塊擠壓模擬器與玉石圖鑑） -->
+    <!-- =================================================================== -->
+    <section id="view-task1" class="hidden space-y-6">
+      <!-- 導覽員玉寶寶對話框 -->
+      <div class="storybook-card bg-jade-light p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-20 h-20 shrink-0 bg-white border-3 border-stone-800 rounded-full flex items-center justify-center text-4xl shadow">
+          💎
+        </div>
+        <div class="space-y-1">
+          <div class="inline-block bg-jade-main text-white text-xs font-black px-3 py-0.5 rounded-full border border-stone-800">導覽員：玉寶寶</div>
+          <p class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed">
+            「哇！這裡藏著珍貴的玉石！你知道嗎？臺灣玉的重要產地之一就在<strong class="text-jade-dark underline">花蓮壽豐的豐田地區</strong>。讓我們一起拉動時間滑桿，看看大自然如何先在深部形成玉石，再透過板塊碰撞抬升讓寶藏現身！」
+          </p>
+        </div>
+      </div>
+
+      <!-- 步驟 1 & 2：互動地質剖面時間滑桿 + 玉石圖鑑入口 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：地質剖面模擬器 -->
+        <div class="lg:col-span-7 storybook-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl sm:text-2xl font-black text-stone-900">⛰️ 地質演變時間滑桿</h2>
+            <span id="t1-stage-badge" class="bg-cream-gold border-2 border-stone-800 px-3 py-1 rounded-xl text-sm font-black">
+              階段 1：深部變質形成玉石
+            </span>
+          </div>
+
+          <!-- 嚴謹科學說明提示框 -->
+          <div id="t1-geology-caption" class="bg-sky-50 border-2 border-ocean-main rounded-2xl p-3.5 text-sm sm:text-base font-bold text-stone-800 leading-relaxed">
+            🔍 <strong>階段 1（地底深處）：</strong>在數百萬年前，地底深處的蛇紋岩與富含礦物質的熱液發生漫長的「變質作用」，緩慢孕育出臺灣軟玉（閃玉），此時玉礦還深深埋在地底下！
+          </div>
+
+          <!-- SVG 地層剖面互動畫布 -->
+          <div class="border-3 border-stone-800 rounded-2xl overflow-hidden bg-gradient-to-b from-sky-200 to-amber-100 relative">
+            <svg viewBox="0 0 500 250" class="w-full h-60 sm:h-64">
+              <!-- 天空裝飾 -->
+              <circle cx="65" cy="40" r="20" fill="#fde047" stroke="#292524" stroke-width="2.5"/>
+              
+              <!-- 深部高溫熱液層 -->
+              <rect x="0" y="195" width="500" height="55" fill="#f97316"/>
+              <text x="250" y="228" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">地底深處高溫熱液變質環境</text>
+
+              <!-- 左側：歐亞板塊地層 -->
+              <g id="t1-left-plate" transform="translate(0, 0)">
+                <path d="M-20 120 L210 120 L230 195 L-20 195 Z" fill="#a8a29e" stroke="#292524" stroke-width="3"/>
+                <path d="M-20 120 L210 120 L205 135 L-20 135 Z" fill="#84cc16" stroke="#292524" stroke-width="2"/>
+                <text x="85" y="165" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">歐亞板塊 ➔</text>
+              </g>
+
+              <!-- 右側：菲律賓海板塊地層 -->
+              <g id="t1-right-plate" transform="translate(0, 0)">
+                <path d="M290 120 L520 120 L520 195 L270 195 Z" fill="#78716c" stroke="#292524" stroke-width="3"/>
+                <path d="M290 120 L520 120 L520 135 L295 135 Z" fill="#0284c7" stroke="#292524" stroke-width="2"/>
+                <text x="415" y="165" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">⬅ 菲律賓海板塊</text>
+              </g>
+
+              <!-- 中央花東縱谷與山脈抬升結構 -->
+              <g id="t1-mountain-group" transform="translate(250, 165)">
+                <!-- 山體 -->
+                <polygon points="-75,30 -35,-45 0,10 35,-38 75,30" fill="#65a30d" stroke="#292524" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 玉礦脈 (隨時間往上抬升並發光) -->
+                <g id="t1-jade-vein" transform="translate(0, 12)">
+                  <polygon points="0,-16 14,0 0,16 -14,0" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+                </g>
+              </g>
+
+              <!-- 階段 3 才出現的可點擊發光礦區按鈕 -->
+              <g id="t1-clickable-mine" onclick="__g3.openJadeEncyclopedia()" class="hidden cursor-pointer">
+                <circle cx="250" cy="105" r="34" fill="#16a34a" opacity="0.3" class="jade-glow"/>
+                <rect x="135" y="34" width="230" height="36" rx="18" fill="#16a34a" stroke="#292524" stroke-width="3"/>
+                <text x="250" y="57" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">✨ 點擊開啟「豐田玉石圖鑑」✨</text>
+                <line x1="250" y1="70" x2="250" y2="95" stroke="#292524" stroke-width="3" stroke-dasharray="4 3"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 時間滑桿 -->
+          <div class="space-y-1.5">
+            <label for="t1-slider" class="sr-only">地質演變時間滑桿</label>
+            <input id="t1-slider" type="range" min="0" max="100" value="0" class="big-slider" oninput="__g3.handleGeologySlider(this.value)" />
+            <div class="flex justify-between text-xs sm:text-sm font-black text-stone-700">
+              <span>1. 深部變質形成</span>
+              <span>2. 板塊碰撞地質抬升</span>
+              <span class="text-jade-dark">3. 侵蝕露頭現身！</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：任務一過關小測驗（地圖找礦區 + 地質知識題） -->
+        <div class="lg:col-span-5 storybook-card bg-cream-light/60 p-5 sm:p-6 space-y-5">
+          <h2 class="text-xl sm:text-2xl font-black text-stone-900">🎯 尋玉小尖兵挑戰</h2>
+
+          <!-- 小測驗 A：在臺灣地圖上找出花蓮壽豐豐田 -->
+          <div class="bg-white border-3 border-stone-800 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base text-jade-dark">1️⃣ 找找看！臺灣玉主要產在哪裡？</span>
+              <span id="t1-map-check" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待完成</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-stone-600">請點擊下方臺灣地圖上的正確產區位置：</p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+              <svg viewBox="0 0 180 240" class="w-40 h-52 shrink-0 bg-ocean-light/50 border-2 border-stone-800 rounded-2xl">
+                <!-- 臺灣輪廓 -->
+                <path d="M108 18 C132 14 148 52 138 118 C128 175 112 212 100 222 C86 205 68 158 70 105 C72 55 88 22 108 18 Z" fill="#bbf7d0" stroke="#292524" stroke-width="3"/>
+                <!-- 可點擊區域 1：北部 -->
+                <g onclick="__g3.checkTaiwanMapSpot('north')" class="cursor-pointer hover:opacity-80">
+                  <circle cx="115" cy="40" r="14" fill="#fde047" stroke="#292524" stroke-width="2"/>
+                  <text x="115" y="44" text-anchor="middle" font-size="11" font-weight="900">北</text>
+                </g>
+                <!-- 可點擊區域 2：中部 -->
+                <g onclick="__g3.checkTaiwanMapSpot('central')" class="cursor-pointer hover:opacity-80">
+                  <circle cx="92" cy="95" r="14" fill="#fde047" stroke="#292524" stroke-width="2"/>
+                  <text x="92" y="99" text-anchor="middle" font-size="11" font-weight="900">中</text>
+                </g>
+                <!-- 可點擊區域 3：花蓮壽豐豐田 (正確答案) -->
+                <g onclick="__g3.checkTaiwanMapSpot('fengtian')" class="cursor-pointer hover:opacity-80">
+                  <circle id="fengtian-pin" cx="131" cy="102" r="15" fill="#f97316" stroke="#292524" stroke-width="2.5"/>
+                  <text x="131" y="106" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900">東</text>
+                </g>
+                <!-- 可點擊區域 4：南部 -->
+                <g onclick="__g3.checkTaiwanMapSpot('south')" class="cursor-pointer hover:opacity-80">
+                  <circle cx="95" cy="168" r="14" fill="#fde047" stroke="#292524" stroke-width="2"/>
+                  <text x="95" y="172" text-anchor="middle" font-size="11" font-weight="900">南</text>
+                </g>
+              </svg>
+
+              <div id="t1-map-feedback" class="text-sm font-bold text-stone-700 bg-cream-light p-3 rounded-xl border-2 border-stone-800/30">
+                💡 提示：想想看「花東縱谷板塊碰撞帶」位在臺灣的哪一側呢？
+              </div>
+            </div>
+          </div>
+
+          <!-- 小測驗 B：地質知識選擇題 -->
+          <div class="bg-white border-3 border-stone-800 rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-base text-jade-dark">2️⃣ 地質知識小考驗</span>
+              <span id="t1-quiz-check" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待完成</span>
+            </div>
+            <p class="text-sm font-black text-stone-900">關於花蓮豐田玉的形成與分布，哪一項說法最正確？</p>
+            <div class="space-y-2">
+              <button onclick="__g3.checkTask1Quiz('A')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-cream-light text-sm font-bold transition">
+                A. 板塊碰撞一瞬間就把海沙壓成玉石
+              </button>
+              <button onclick="__g3.checkTask1Quiz('B')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-jade-light text-sm font-bold transition">
+                B. 先在深部經熱液變質形成閃玉，再因板塊擠壓抬升與侵蝕露出
+              </button>
+              <button onclick="__g3.checkTask1Quiz('C')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-cream-light text-sm font-bold transition">
+                C. 全臺灣每個縣市的河邊都能輕鬆撿到大量豐田玉
+              </button>
+            </div>
+            <div id="t1-quiz-feedback" class="hidden text-sm font-bold p-2.5 rounded-xl"></div>
+          </div>
+
+          <!-- 前往下一關按鈕 -->
+          <div class="flex justify-end">
+            <button onclick="__g3.navigateTo('task2')" class="storybook-btn bg-ocean-main text-white px-5 py-2.5 rounded-2xl font-black text-base">
+              前往任務二：航海地圖 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 豐田玉石圖鑑彈窗 (Modal) -->
+    <!-- =================================================================== -->
+    <div id="jade-modal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4 no-print">
+      <div class="storybook-card bg-cream-bg max-w-2xl w-full p-6 space-y-4 pop-in max-h-[90vh] overflow-y-auto">
+        <div class="flex items-center justify-between border-b-3 border-stone-800 pb-3">
+          <h3 class="text-2xl font-black text-jade-dark flex items-center gap-2">
+            <span>📖</span> <span>花蓮豐田玉石圖鑑</span>
+          </h3>
+          <button onclick="__g3.closeJadeEncyclopedia()" class="storybook-btn bg-white px-3 py-1 rounded-xl font-black text-base">✕ 關閉</button>
+        </div>
+
+        <p class="text-sm font-bold text-stone-700">點擊下方不同標本，觀察從天然礦石到史前精美玉器的演變：</p>
+
+        <!-- 5 個標本選擇按鈕 -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <button onclick="__g3.showJadeSpecimen(0)" class="jade-spec-btn storybook-btn bg-jade-light p-2 rounded-2xl flex flex-col items-center text-center">
+            <span class="text-2xl">🪨</span>
+            <span class="text-xs font-black mt-1">玉石原礦</span>
+          </button>
+          <button onclick="__g3.showJadeSpecimen(1)" class="jade-spec-btn storybook-btn bg-white p-2 rounded-2xl flex flex-col items-center text-center">
+            <span class="text-2xl">🟩</span>
+            <span class="text-xs font-black mt-1">拋光玉料</span>
+          </button>
+          <button onclick="__g3.showJadeSpecimen(2)" class="jade-spec-btn storybook-btn bg-white p-2 rounded-2xl flex flex-col items-center text-center">
+            <span class="text-2xl">🗿</span>
+            <span class="text-xs font-black mt-1">人獸形玉玦</span>
+          </button>
+          <button onclick="__g3.showJadeSpecimen(3)" class="jade-spec-btn storybook-btn bg-white p-2 rounded-2xl flex flex-col items-center text-center">
+            <span class="text-2xl">🪝</span>
+            <span class="text-xs font-black mt-1">幾字形耳飾</span>
+          </button>
+          <button onclick="__g3.showJadeSpecimen(4)" class="jade-spec-btn storybook-btn bg-white p-2 rounded-2xl flex flex-col items-center text-center">
+            <span class="text-2xl">📿</span>
+            <span class="text-xs font-black mt-1">玉管珠</span>
+          </button>
+        </div>
+
+        <!-- 標本詳細展示卡 -->
+        <div id="jade-spec-detail" class="bg-white border-3 border-stone-800 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div id="jade-spec-svg" class="sm:col-span-4 flex justify-center bg-jade-light/50 rounded-2xl p-3 border-2 border-stone-800">
+            <!-- JS 動態填入 SVG -->
+          </div>
+          <div class="sm:col-span-8 space-y-1.5 text-sm sm:text-base">
+            <h4 id="jade-spec-title" class="text-xl font-black text-jade-dark"></h4>
+            <p id="jade-spec-color" class="font-bold text-stone-800"></p>
+            <p id="jade-spec-use" class="font-bold text-stone-800"></p>
+            <p id="jade-spec-value" class="font-bold text-ocean-dark bg-ocean-light/40 p-2 rounded-xl"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 視圖 2：任務二（環南海流通互動地圖） -->
+    <!-- =================================================================== -->
+    <section id="view-task2" class="hidden space-y-6">
+      <!-- 導覽對話 -->
+      <div class="storybook-card bg-ocean-light p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-20 h-20 shrink-0 bg-white border-3 border-stone-800 rounded-full flex items-center justify-center text-4xl shadow">
+          ⛵
+        </div>
+        <div class="space-y-1">
+          <div class="inline-block bg-ocean-main text-white text-xs font-black px-3 py-0.5 rounded-full border border-stone-800">導覽員：玉寶寶</div>
+          <p class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed">
+            「看看這張環南海地圖！從臺灣花蓮出發，跨越巴士海峽到菲律賓、越南與泰國，距離超過兩、三千公里！快縮放拖曳地圖、點擊地標，並啟動史前帆船探險吧！」
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：可縮放、拖曳與點擊的環南海互動地圖 -->
+        <div class="lg:col-span-7 storybook-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-black text-stone-900">🗺️ 環南海玉器流通互動地圖</h2>
+            <!-- 縮放控制按鈕 -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="__g3.zoomSouthChinaSea(0.2)" class="storybook-btn bg-white px-3 py-1 rounded-xl font-black text-base" title="放大地圖">➕ 放大</button>
+              <button onclick="__g3.zoomSouthChinaSea(-0.2)" class="storybook-btn bg-white px-3 py-1 rounded-xl font-black text-base" title="縮小地圖">➖ 縮小</button>
+              <button onclick="__g3.resetMapPanZoom()" class="storybook-btn bg-cream-light px-3 py-1 rounded-xl font-black text-sm" title="重設視角">🔄 重設</button>
+            </div>
+          </div>
+
+          <p class="text-xs sm:text-sm font-bold text-stone-600">👆 可按住地圖拖曳移動，點擊各個「閃亮地標」查看考古線索！</p>
+
+          <!-- 可拖曳視窗 -->
+          <div id="scs-map-viewport" class="w-full h-80 sm:h-96 bg-sky-200 border-3 border-stone-800 rounded-2xl overflow-hidden relative cursor-grab active:cursor-grabbing select-none">
+            <svg id="scs-map-svg" viewBox="0 0 560 400" class="w-full h-full origin-center transition-transform duration-150">
+              <!-- 海洋背景與格線 -->
+              <rect x="-100" y="-100" width="760" height="600" fill="#bae6fd"/>
+              <g stroke="#ffffff" stroke-width="1.5" opacity="0.5">
+                <line x1="0" y1="100" x2="560" y2="100"/><line x1="0" y1="200" x2="560" y2="200"/><line x1="0" y1="300" x2="560" y2="300"/>
+                <line x1="140" y1="0" x2="140" y2="400"/><line x1="280" y1="0" x2="280" y2="400"/><line x1="420" y1="0" x2="420" y2="400"/>
+              </g>
+
+              <!-- 亞洲大陸（中國東南、越南、泰國、馬來半島） -->
+              <path d="M0,0 L350,0 Q335,48 290,72 Q240,92 195,85 L172,112 Q192,155 188,208 Q178,252 145,268 L112,248 L96,298 Q115,340 128,375 L98,382 Q72,330 68,275 L46,288 L30,198 L0,185 Z" fill="#fde68a" stroke="#292524" stroke-width="3"/>
+
+              <!-- 臺灣島 -->
+              <path d="M372,42 Q390,38 394,72 Q388,108 375,118 Q360,102 362,68 Z" fill="#86efac" stroke="#292524" stroke-width="3"/>
+              <text x="405" y="55" font-size="14" font-weight="900" fill="#065f46">臺灣</text>
+
+              <!-- 菲律賓群島（呂宋、巴拉望、民答那峨） -->
+              <path d="M392,148 L422,152 L428,202 L400,208 Z" fill="#fef08a" stroke="#292524" stroke-width="2.5"/>
+              <path d="M335,242 L380,210 L390,222 L344,256 Z" fill="#fef08a" stroke="#292524" stroke-width="2.5"/>
+              <path d="M415,232 L455,236 L458,282 L412,276 Z" fill="#fef08a" stroke="#292524" stroke-width="2.5"/>
+              <text x="466" y="205" font-size="14" font-weight="900" fill="#78350f">菲律賓</text>
+
+              <!-- 婆羅洲 -->
+              <path d="M245,310 Q305,290 342,328 Q336,385 278,395 Q228,385 234,335 Z" fill="#fef08a" stroke="#292524" stroke-width="2.5"/>
+              <text x="285" y="362" font-size="12" font-weight="900" fill="#78350f">婆羅洲</text>
+
+              <!-- 海域標示 -->
+              <text x="265" y="175" font-size="16" font-weight="900" fill="#0369a1" opacity="0.7">南 海</text>
+              <text x="385" y="135" font-size="11" font-weight="900" fill="#0369a1">巴士海峽</text>
+
+              <!-- 推測交流網路虛線（非單一固定航線示意） -->
+              <g stroke="#0d9488" stroke-width="3" stroke-dasharray="7 6" fill="none" opacity="0.85">
+                <path d="M385,82 Q408,125 408,175"/>
+                <path d="M408,175 Q372,212 355,235"/>
+                <path d="M355,235 Q270,215 186,195"/>
+                <path d="M186,195 Q142,218 102,215"/>
+                <path d="M355,235 Q315,275 288,312"/>
+              </g>
+
+              <!-- 可點擊地標節點（6 個） -->
+              <!-- 1. 花蓮豐田 -->
+              <g onclick="__g3.selectScsNode('fengtian')" class="cursor-pointer">
+                <circle cx="386" cy="80" r="13" fill="#16a34a" stroke="#292524" stroke-width="3" class="jade-glow"/>
+                <text x="386" y="85" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">★</text>
+                <rect x="403" y="69" width="84" height="22" rx="11" fill="#065f46" stroke="#292524" stroke-width="2"/>
+                <text x="445" y="84" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">花蓮豐田玉礦</text>
+              </g>
+
+              <!-- 2. 臺東卑南遺址 -->
+              <g onclick="__g3.selectScsNode('peinan')" class="cursor-pointer">
+                <circle cx="380" cy="104" r="10" fill="#f97316" stroke="#292524" stroke-width="2.5"/>
+                <rect x="400" y="96" width="76" height="20" rx="10" fill="#c2410c" stroke="#292524" stroke-width="1.5"/>
+                <text x="438" y="110" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">卑南遺址</text>
+              </g>
+
+              <!-- 3. 新北十三行遺址 -->
+              <g onclick="__g3.selectScsNode('shisanhang')" class="cursor-pointer">
+                <circle cx="375" cy="50" r="10" fill="#f97316" stroke="#292524" stroke-width="2.5"/>
+                <rect x="275" y="38" width="88" height="20" rx="10" fill="#c2410c" stroke="#292524" stroke-width="1.5"/>
+                <text x="319" y="52" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">十三行遺址</text>
+              </g>
+
+              <!-- 4. 菲律賓（呂宋/巴拉望） -->
+              <g onclick="__g3.selectScsNode('philippines')" class="cursor-pointer">
+                <circle cx="408" cy="175" r="11" fill="#0284c7" stroke="#292524" stroke-width="2.5"/>
+                <rect x="424" y="165" width="96" height="22" rx="11" fill="#0369a1" stroke="#292524" stroke-width="1.5"/>
+                <text x="472" y="180" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">菲律賓呂宋/巴拉望</text>
+              </g>
+
+              <!-- 5. 越南沙螢文化 -->
+              <g onclick="__g3.selectScsNode('vietnam')" class="cursor-pointer">
+                <circle cx="186" cy="195" r="11" fill="#0284c7" stroke="#292524" stroke-width="2.5"/>
+                <rect x="198" y="184" width="92" height="22" rx="11" fill="#0369a1" stroke="#292524" stroke-width="1.5"/>
+                <text x="244" y="199" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">越南沙螢文化區</text>
+              </g>
+
+              <!-- 6. 泰國半島 -->
+              <g onclick="__g3.selectScsNode('thailand')" class="cursor-pointer">
+                <circle cx="102" cy="215" r="11" fill="#0284c7" stroke="#292524" stroke-width="2.5"/>
+                <rect x="12" y="220" width="84" height="22" rx="11" fill="#0369a1" stroke="#292524" stroke-width="1.5"/>
+                <text x="54" y="235" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">泰國南部遺址</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 地標探索資訊卡 -->
+          <div id="scs-node-card" class="bg-cream-light border-3 border-stone-800 rounded-2xl p-4 flex items-start gap-3">
+            <div id="scs-node-icon" class="text-3xl bg-white p-2.5 rounded-2xl border-2 border-stone-800 shrink-0">🏔️</div>
+            <div class="space-y-1">
+              <h3 id="scs-node-title" class="text-lg font-black text-jade-dark">花蓮壽豐豐田玉礦（玉石故鄉）</h3>
+              <p id="scs-node-desc" class="text-sm font-bold text-stone-800 leading-relaxed">
+                臺灣軟玉的重要產區。史前工匠在此開採玉材或加工成半成品，透過島內與跨海交流網絡傳播至各地。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：核心提問 + 帆船航行小遊戲 + 深度思考 -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- 核心提問 1：玉石如何跨海旅行？ -->
+          <div class="storybook-card bg-white p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-coral-main text-white text-xs font-black px-3 py-1 rounded-xl border-2 border-stone-800">核心問題 1</span>
+              <span id="t2-q1-status" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待回答</span>
+            </div>
+            <p class="text-base font-black text-stone-900">
+              「3000 年前沒有飛機，也沒有現代汽船，這塊沉甸甸的玉石要怎麼旅行到遙遠的東南亞呢？」
+            </p>
+            <div class="space-y-2">
+              <button onclick="__g3.answerTask2Q1('A')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-cream-light text-sm font-bold">
+                A. 搭乘飛機直達目的地
+              </button>
+              <button onclick="__g3.answerTask2Q1('B')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-ocean-light text-sm font-bold">
+                B. 透過史前航海、沿岸移動及不同群體之間的交換，逐步傳播
+              </button>
+              <button onclick="__g3.answerTask2Q1('C')" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-cream-light text-sm font-bold">
+                C. 玉石自己漂浮到東南亞
+              </button>
+            </div>
+            <div id="t2-q1-feedback" class="hidden text-sm font-bold p-3 rounded-xl leading-relaxed"></div>
+          </div>
+
+          <!-- 帆船航行互動小遊戲 -->
+          <div class="storybook-card bg-ocean-light/60 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-black text-ocean-dark">⛵ 史前航海探險模擬</h3>
+              <button onclick="__g3.advanceSailingStep()" id="sail-action-btn" class="storybook-btn bg-coral-main text-white px-3.5 py-1.5 rounded-xl font-black text-sm">
+                啟動航海探險 ➔
+              </button>
+            </div>
+
+            <!-- 航行軌道畫布 -->
+            <div class="bg-gradient-to-b from-sky-100 to-ocean-main/30 border-3 border-stone-800 rounded-2xl p-3 relative overflow-hidden">
+              <svg viewBox="0 0 360 110" class="w-full h-28">
+                <!-- 波浪 -->
+                <path d="M0,85 Q45,75 90,85 T180,85 T270,85 T360,85 L360,110 L0,110 Z" fill="#0284c7" opacity="0.5"/>
+                <!-- 4 個停靠站 -->
+                <circle cx="35" cy="80" r="8" fill="#16a34a" stroke="#292524" stroke-width="2"/>
+                <text x="35" y="103" text-anchor="middle" font-size="10" font-weight="900">花蓮出海</text>
+
+                <circle cx="135" cy="80" r="8" fill="#fde047" stroke="#292524" stroke-width="2"/>
+                <text x="135" y="103" text-anchor="middle" font-size="10" font-weight="900">季風海流</text>
+
+                <circle cx="235" cy="80" r="8" fill="#f97316" stroke="#292524" stroke-width="2"/>
+                <text x="235" y="103" text-anchor="middle" font-size="10" font-weight="900">島嶼補給</text>
+
+                <circle cx="325" cy="80" r="8" fill="#0d9488" stroke="#292524" stroke-width="2"/>
+                <text x="325" y="103" text-anchor="middle" font-size="10" font-weight="900">群體交換</text>
+
+                <!-- 可移動帆船 -->
+                <g id="mini-sailing-ship" transform="translate(35, 65)" class="transition-transform duration-500">
+                  <path d="M-18,0 L18,0 L13,11 L-13,11 Z" fill="#f97316" stroke="#292524" stroke-width="2.5"/>
+                  <line x1="0" y1="-28" x2="0" y2="0" stroke="#292524" stroke-width="3"/>
+                  <path d="M2,-26 Q22,-10 18,0 L2,0 Z" fill="#ffffff" stroke="#292524" stroke-width="2"/>
+                  <path d="M-2,-22 Q-16,-10 -13,0 L-2,0 Z" fill="#fde047" stroke="#292524" stroke-width="2"/>
+                </g>
+              </svg>
+            </div>
+
+            <div id="sail-event-log" class="bg-white border-2 border-stone-800 rounded-xl p-3 text-xs sm:text-sm font-bold text-stone-800">
+              🧭 點擊右上角「啟動航海探險」或拖動航程，體驗史前南島語族的跨海旅程！
+            </div>
+          </div>
+
+          <!-- 深度思考題：直接交換 vs 間接交換 -->
+          <div class="storybook-card bg-cream-light p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="bg-jade-teal text-white text-xs font-black px-3 py-1 rounded-xl border-2 border-stone-800">深度思考題</span>
+              <span id="t2-q2-status" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待完成</span>
+            </div>
+            <p class="text-sm sm:text-base font-black text-stone-900">
+              「物品最後出現在東南亞，就代表製作它的原料一定是由花蓮產地的人『直接』開船送達嗎？」
+            </p>
+            <div class="grid grid-cols-1 gap-2">
+              <button onclick="__g3.answerTask2Q2(false)" class="text-left p-2.5 rounded-xl bg-white border-2 border-stone-800 hover:bg-red-50 text-sm font-bold">
+                是！一定是花蓮人親自划船送到泰國
+              </button>
+              <button onclick="__g3.answerTask2Q2(true)" class="text-left p-2.5 rounded-xl bg-white border-2 border-stone-800 hover:bg-jade-light text-sm font-bold">
+                不一定！可能透過「間接交換」，經由多個島嶼與群體多次轉手傳播
+              </button>
+            </div>
+            <div id="t2-q2-feedback" class="hidden text-sm font-bold p-2.5 rounded-xl"></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button onclick="__g3.navigateTo('task3')" class="storybook-btn bg-purple-600 text-white px-5 py-2.5 rounded-2xl font-black text-base">
+              前往任務三：科學鑑識室 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 視圖 3：任務三（電子微探儀科學鑑識室） -->
+    <!-- =================================================================== -->
+    <section id="view-task3" class="hidden space-y-6">
+      <!-- 導覽對話 -->
+      <div class="storybook-card bg-purple-100 p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-20 h-20 shrink-0 bg-white border-3 border-stone-800 rounded-full flex items-center justify-center text-4xl shadow">
+          🔬
+        </div>
+        <div class="space-y-1">
+          <div class="inline-block bg-purple-600 text-white text-xs font-black px-3 py-0.5 rounded-full border border-stone-800">導覽員：玉寶寶 & 考古科學家</div>
+          <p class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed">
+            「兩塊玉石都綠綠的、長得很像，怎麼確定東南亞的玉器原料來自花蓮呢？快進入考古實驗室，啟動分析儀並蒐集三張線索卡吧！」
+          </p>
+        </div>
+      </div>
+
+      <!-- 明確教學示意聲明橫幅 -->
+      <div class="bg-amber-100 border-3 border-stone-800 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black text-amber-950 flex items-center gap-2">
+        <span>📢</span>
+        <span>教學模擬說明：本實驗室之儀器掃描與光譜圖為「國小教學模擬示意資料」，用以呈現科學家分析礦物成分與化學特徵的原理，非真實即時連線儀器數值。</span>
+      </div>
+
+      <!-- 實驗室主操作區 -->
+      <div class="storybook-card bg-slate-900 text-white p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-slate-700 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="text-3xl">🧪</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black text-cream-gold">電子微探儀與元素分析模擬台</h2>
+              <p class="text-xs sm:text-sm text-slate-300 font-bold">比對花蓮豐田玉原礦與東南亞出土玉器的礦物學特徵</p>
+            </div>
+          </div>
+          <button id="t3-scan-btn" onclick="__g3.startLabAnalysis()" class="storybook-btn bg-jade-main hover:bg-green-500 text-white px-5 py-3 rounded-2xl font-black text-base sm:text-lg">
+            ⚡ 開始分析掃描
+          </button>
+        </div>
+
+        <!-- 樣本盒與儀器視窗 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+          <!-- 左樣本：花蓮豐田玉原礦 -->
+          <div class="md:col-span-4 bg-slate-800 border-3 border-jade-main rounded-2xl p-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
+            <span class="bg-jade-main text-white text-xs font-black px-3 py-1 rounded-full">樣本甲：花蓮豐田玉原礦</span>
+            <div class="w-32 h-32 my-3 bg-slate-950 rounded-2xl border-2 border-slate-600 flex items-center justify-center relative overflow-hidden">
+              <div id="t3-laser-left" class="hidden laser-beam absolute left-0 w-full h-1.5 bg-emerald-400 shadow-[0_0_12px_#34d399]"></div>
+              <svg viewBox="0 0 100 100" class="w-24 h-24">
+                <polygon points="50,12 84,35 76,82 24,86 16,42" fill="#16a34a" stroke="#86efac" stroke-width="3"/>
+                <polygon points="50,12 65,48 32,55 16,42" fill="#4ade80" opacity="0.65"/>
+              </svg>
+            </div>
+            <div id="t3-sample-left-data" class="hidden w-full bg-slate-950 rounded-xl p-3 text-left text-xs sm:text-sm font-bold text-emerald-300 space-y-1 border border-emerald-500/40">
+              <div>• 礦物組成：透閃石-陽起石系列（閃玉）</div>
+              <div>• 化學特徵：含特定微量元素（如鉻、鎳）之教學示意特徵</div>
+            </div>
+          </div>
+
+          <!-- 中央：電子顯微鏡與光譜示意 -->
+          <div class="md:col-span-4 bg-slate-800 border-3 border-slate-600 rounded-2xl p-4 flex flex-col justify-between text-center">
+            <div class="text-sm font-black text-sky-300">📊 礦物與化學特徵示意光譜</div>
+            <div class="bg-slate-950 rounded-2xl p-3 border border-slate-700 my-2">
+              <svg viewBox="0 0 220 90" class="w-full h-24">
+                <line x1="10" y1="75" x2="210" y2="75" stroke="#64748b" stroke-width="2"/>
+                <!-- 樣本甲光譜線 -->
+                <polyline id="t3-spec-line1" points="15,72 45,72 62,25 78,72 110,72 128,15 144,72 175,72 190,38 205,72" fill="none" stroke="#4ade80" stroke-width="3" opacity="0.25"/>
+                <!-- 樣本乙光譜線 -->
+                <polyline id="t3-spec-line2" points="15,74 45,74 62,28 78,74 110,74 128,18 144,74 175,74 190,41 205,74" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="5 3" opacity="0.25"/>
+              </svg>
+              <div id="t3-spec-caption" class="text-xs font-bold text-slate-400">請點擊「開始分析掃描」啟動比對</div>
+            </div>
+            <div class="text-xs text-slate-300 font-bold bg-slate-700/60 p-2 rounded-xl">
+              👩‍🔬 考古學家筆記：不同產區的玉石，內部礦物結構與化學成分比例各有特色！
+            </div>
+          </div>
+
+          <!-- 右樣本：東南亞遺址出土玉器 -->
+          <div class="md:col-span-4 bg-slate-800 border-3 border-ocean-main rounded-2xl p-4 flex flex-col items-center justify-between text-center relative overflow-hidden">
+            <span class="bg-ocean-main text-white text-xs font-black px-3 py-1 rounded-full">樣本乙：東南亞出土玉飾</span>
+            <div class="w-32 h-32 my-3 bg-slate-950 rounded-2xl border-2 border-slate-600 flex items-center justify-center relative overflow-hidden">
+              <div id="t3-laser-right" class="hidden laser-beam absolute left-0 w-full h-1.5 bg-sky-400 shadow-[0_0_12px_#38bdf8]"></div>
+              <svg viewBox="0 0 100 100" class="w-24 h-24">
+                <circle cx="50" cy="54" r="26" fill="none" stroke="#0d9488" stroke-width="11"/>
+                <polygon points="26,28 34,14 42,28" fill="#0d9488"/>
+                <polygon points="58,28 66,14 74,28" fill="#0d9488"/>
+              </svg>
+            </div>
+            <div id="t3-sample-right-data" class="hidden w-full bg-slate-950 rounded-xl p-3 text-left text-xs sm:text-sm font-bold text-sky-300 space-y-1 border border-sky-500/40">
+              <div>• 礦物組成：透閃石-陽起石系列（閃玉）</div>
+              <div>• 化學特徵：微量元素特徵與花蓮豐田樣本高度相符</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科學鑑識遊戲：三張線索卡拖放/點擊放入證據分析區 + 核心選擇題 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 左側：線索卡配對遊戲 -->
+        <div class="lg:col-span-7 storybook-card bg-white p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-black text-stone-900">🗂️ 科學鑑識證據收集遊戲</h3>
+            <span id="t3-clues-count" class="bg-purple-100 border-2 border-stone-800 px-3 py-1 rounded-xl text-sm font-black text-purple-900">已收集 0 / 3 張線索</span>
+          </div>
+          <p class="text-sm font-bold text-stone-700">請將下方三張線索卡拖曳（或直接點擊）放入「證據分析區」，解鎖最終鑑識報告！</p>
+
+          <!-- 三張待選線索卡 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="t3-clue-pool">
+            <div id="clue-card-1" draggable="true" ondragstart="__g3.dragClue(event, 1)" onclick="__g3.placeClueCard(1)" class="storybook-btn bg-jade-light p-3.5 rounded-2xl cursor-pointer text-center space-y-1">
+              <div class="text-2xl">👀</div>
+              <div class="font-black text-base text-jade-dark">線索一</div>
+              <div class="text-sm font-bold">外觀與顏色特徵</div>
+            </div>
+            <div id="clue-card-2" draggable="true" ondragstart="__g3.dragClue(event, 2)" onclick="__g3.placeClueCard(2)" class="storybook-btn bg-ocean-light p-3.5 rounded-2xl cursor-pointer text-center space-y-1">
+              <div class="text-2xl">⚗️</div>
+              <div class="font-black text-base text-ocean-dark">線索二</div>
+              <div class="text-sm font-bold">礦物組成與化學特徵</div>
+            </div>
+            <div id="clue-card-3" draggable="true" ondragstart="__g3.dragClue(event, 3)" onclick="__g3.placeClueCard(3)" class="storybook-btn bg-coral-light p-3.5 rounded-2xl cursor-pointer text-center space-y-1">
+              <div class="text-2xl">📍</div>
+              <div class="font-black text-base text-coral-dark">線索三</div>
+              <div class="text-sm font-bold">出土位置與考古脈絡</div>
+            </div>
+          </div>
+
+          <!-- 證據分析放置區 -->
+          <div ondragover="event.preventDefault()" ondrop="__g3.dropClue(event)" id="t3-drop-zone" class="min-h-[120px] bg-cream-light border-4 border-dashed border-stone-800 rounded-2xl p-4 flex flex-col items-center justify-center gap-2">
+            <span id="t3-drop-hint" class="text-sm sm:text-base font-black text-stone-500">📥 證據分析區（拖曳或點擊上方線索卡放入這裡）</span>
+            <div id="t3-placed-clues" class="flex flex-wrap justify-center gap-2"></div>
+          </div>
+
+          <!-- 解鎖的最終鑑識報告 -->
+          <div id="t3-forensic-report" class="hidden bg-emerald-50 border-3 border-jade-main rounded-2xl p-4 space-y-1.5 pop-in">
+            <h4 class="text-lg font-black text-jade-dark">📋 最終考古鑑識報告（證據與推論）</h4>
+            <p class="text-sm font-bold text-stone-800 leading-relaxed">
+              <strong>科學證據：</strong>透過礦物學與化學成分分析，東南亞出土閃玉飾品的特徵與臺灣花蓮豐田玉相符。<br/>
+              <strong>考古推論：</strong>結合遺址地層年代與環南海分布脈絡，學者推論這些玉器的原料極可能源自臺灣花蓮，並經由史前跨海交流網路傳播。
+            </p>
+          </div>
+        </div>
+
+        <!-- 右側：核心問題選擇題 -->
+        <div class="lg:col-span-5 storybook-card bg-cream-light/70 p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-purple-600 text-white text-xs font-black px-3 py-1 rounded-xl border-2 border-stone-800">科學鑑識核心題</span>
+              <span id="t3-q1-status" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待回答</span>
+            </div>
+            <p class="text-base font-black text-stone-900">
+              「兩塊玉石看起來很像，為什麼還不能直接認定它們來自同一個礦區？」
+            </p>
+            <div class="space-y-2">
+              <button onclick="__g3.answerTask3Quiz('A')" class="w-full text-left p-3 rounded-xl bg-white border-2 border-stone-800 hover:bg-cream-light text-sm font-bold">
+                A. 只要顏色一樣，就能確定來源相同
+              </button>
+              <button onclick="__g3.answerTask3Quiz('B')" class="w-full text-left p-3 rounded-xl bg-white border-2 border-stone-800 hover:bg-purple-100 text-sm font-bold">
+                B. 必須結合礦物與化學分析、地質資料及考古背景等多種證據
+              </button>
+              <button onclick="__g3.answerTask3Quiz('C')" class="w-full text-left p-3 rounded-xl bg-white border-2 border-stone-800 hover:bg-cream-light text-sm font-bold">
+                C. 只要玉器造型相同，就代表使用相同原料
+              </button>
+            </div>
+            <div id="t3-q1-feedback" class="hidden text-sm font-bold p-3 rounded-xl leading-relaxed"></div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button onclick="__g3.navigateTo('task4')" class="storybook-btn bg-coral-main text-white px-5 py-2.5 rounded-2xl font-black text-base">
+              前往任務四：史前市集 ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 視圖 4：任務四（鐵器時代時尚換裝與以物易物市集） -->
+    <!-- =================================================================== -->
+    <section id="view-task4" class="hidden space-y-6">
+      <!-- 導覽對話 -->
+      <div class="storybook-card bg-coral-light p-5 flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-20 h-20 shrink-0 bg-white border-3 border-stone-800 rounded-full flex items-center justify-center text-4xl shadow">
+          💎
+        </div>
+        <div class="space-y-1">
+          <div class="inline-block bg-coral-main text-white text-xs font-black px-3 py-0.5 rounded-full border border-stone-800">導覽員：玉寶寶</div>
+          <p class="text-base sm:text-lg font-bold text-stone-900 leading-relaxed">
+            「歡迎來到史前時尚市集！隨著時代演變與海外貿易網擴大，到了鐵器時代，閃亮的玻璃珠與瑪瑙也成為熱門飾品喔！快來幫史前居民換裝，並體驗以物易物吧！」
+          </p>
+        </div>
+      </div>
+
+      <!-- 歷史觀念提醒橫幅 -->
+      <div class="bg-cream-light border-3 border-stone-800 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-black text-stone-800 flex items-center gap-2">
+        <span>💡</span>
+        <span>歷史小叮嚀：不同時代飾品材料的使用時間有重疊，並非所有玉器突然消失；下方市集交易組合為「教學情境模擬」，協助大家體會跨族群交流！</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 互動一：史前時尚換裝秀 -->
+        <div class="lg:col-span-6 storybook-card bg-white p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-black text-stone-900">👗 互動一：史前時尚換裝秀</h2>
+            <div class="flex gap-1.5">
+              <button id="t4-era-neo" onclick="__g3.switchEraOutfit('neo')" class="storybook-btn bg-jade-main text-white px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm">
+                🌿 新石器時代
+              </button>
+              <button id="t4-era-iron" onclick="__g3.switchEraOutfit('iron')" class="storybook-btn bg-white text-stone-800 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm">
+                ✨ 鐵器時代
+              </button>
+            </div>
+          </div>
+
+          <!-- 可愛史前人物試衣間 SVG -->
+          <div class="bg-gradient-to-b from-cream-light to-orange-100 border-3 border-stone-800 rounded-2xl p-3 flex flex-col items-center">
+            <svg viewBox="0 0 260 230" class="w-60 h-52">
+              <!-- 舞台地毯 -->
+              <ellipse cx="130" cy="208" rx="95" ry="16" fill="#fde047" stroke="#292524" stroke-width="2.5"/>
+              <!-- 身體服飾 -->
+              <path d="M90 122 L170 122 L184 200 L76 200 Z" fill="#d6d3d1" stroke="#292524" stroke-width="3"/>
+              <!-- 手臂 -->
+              <path d="M90 128 L56 166 L70 175 L96 142" fill="#fed7aa" stroke="#292524" stroke-width="2.5"/>
+              <path d="M170 128 L204 166 L190 175 L164 142" fill="#fed7aa" stroke="#292524" stroke-width="2.5"/>
+              <!-- 頭部 -->
+              <circle cx="130" cy="76" r="40" fill="#fed7aa" stroke="#292524" stroke-width="3"/>
+              <path d="M90 72 Q90 32 130 32 Q170 32 170 72 Q150 52 130 55 Q110 52 90 72 Z" fill="#292524"/>
+              <rect x="91" y="48" width="78" height="10" rx="5" fill="#f97316" stroke="#292524" stroke-width="2"/>
+              <!-- 五官 -->
+              <circle cx="116" cy="78" r="4.5" fill="#292524"/>
+              <circle cx="144" cy="78" r="4.5" fill="#292524"/>
+              <ellipse cx="106" cy="86" rx="5" ry="3" fill="#fb7185" opacity="0.7"/>
+              <ellipse cx="154" cy="86" rx="5" ry="3" fill="#fb7185" opacity="0.7"/>
+              <path d="M122 90 Q130 98 138 90" fill="none" stroke="#292524" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- 可穿戴配件圖層 -->
+              <!-- 新石器：人獸形玉玦耳飾 -->
+              <g id="wear-jade-ear" opacity="1">
+                <rect x="82" y="84" width="12" height="16" rx="3" fill="#16a34a" stroke="#292524" stroke-width="2"/>
+                <rect x="166" y="84" width="12" height="16" rx="3" fill="#16a34a" stroke="#292524" stroke-width="2"/>
+              </g>
+              <!-- 新石器：玉管珠項鍊 -->
+              <g id="wear-jade-neck" opacity="1">
+                <path d="M104 122 Q130 152 156 122" fill="none" stroke="#16a34a" stroke-width="7" stroke-dasharray="8 4" stroke-linecap="round"/>
+              </g>
+              <!-- 鐵器：藍色玻璃耳飾與玻璃環 -->
+              <g id="wear-glass-set" opacity="0">
+                <circle cx="88" cy="92" r="8" fill="none" stroke="#0284c7" stroke-width="4.5"/>
+                <circle cx="172" cy="92" r="8" fill="none" stroke="#0284c7" stroke-width="4.5"/>
+                <rect x="62" y="150" width="18" height="7" rx="3.5" transform="rotate(-35 62 150)" fill="#38bdf8" stroke="#292524" stroke-width="2"/>
+              </g>
+              <!-- 鐵器：紅色瑪瑙珠串 -->
+              <g id="wear-agate-neck" opacity="0">
+                <path d="M102 122 Q130 158 158 122" fill="none" stroke="#e11d48" stroke-width="8" stroke-dasharray="2 7" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 點擊穿戴配件按鈕 -->
+          <div id="t4-accessory-buttons" class="grid grid-cols-2 gap-2">
+            <button onclick="__g3.equipAccessory('jade-ear')" class="storybook-btn bg-jade-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">
+              🌿 穿戴：人獸形玉玦耳飾
+            </button>
+            <button onclick="__g3.equipAccessory('jade-neck')" class="storybook-btn bg-jade-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">
+              🌿 穿戴：豐田玉管珠項鍊
+            </button>
+          </div>
+
+          <!-- 飾品材料介紹與考古線索 -->
+          <div id="t4-accessory-info" class="bg-jade-light/50 border-2 border-stone-800 rounded-xl p-3 text-xs sm:text-sm font-bold text-stone-800 leading-relaxed">
+            📌 <strong>材料線索：</strong>新石器時代臺灣流行使用花蓮豐田出產的軟玉製作耳飾、玉環與玉管珠，展現精湛的磨玉技術。
+          </div>
+        </div>
+
+        <!-- 互動二：以物易物市集 + 深度思考題 -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="storybook-card bg-ocean-light/50 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-black text-stone-900">🧺 互動二：以物易物市集</h2>
+              <span id="t4-trade-count" class="bg-white border-2 border-stone-800 px-3 py-1 rounded-xl text-xs sm:text-sm font-black">已完成 0 / 2 次交換</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-stone-700">
+              你扮演十三行聚落的史前居民！請點擊或拖曳你的物品放入「交換籃」，向渡海商隊換取珍貴珠飾：
+            </p>
+
+            <!-- 居民擁有的物品 -->
+            <div class="grid grid-cols-3 gap-2">
+              <button draggable="true" ondragstart="__g3.dragTradeItem(event, 'pottery')" onclick="__g3.executeBarter('pottery')" class="storybook-btn bg-white p-2.5 rounded-2xl text-center">
+                <div class="text-2xl">🏺</div>
+                <div class="text-xs sm:text-sm font-black">幾何印紋陶器</div>
+                <div class="text-[11px] font-bold text-stone-500">本地工藝特產</div>
+              </button>
+              <button draggable="true" ondragstart="__g3.dragTradeItem(event, 'fur')" onclick="__g3.executeBarter('fur')" class="storybook-btn bg-white p-2.5 rounded-2xl text-center">
+                <div class="text-2xl">🦌</div>
+                <div class="text-xs sm:text-sm font-black">處理好的獸皮</div>
+                <div class="text-[11px] font-bold text-stone-500">山林狩獵特產</div>
+              </button>
+              <button draggable="true" ondragstart="__g3.dragTradeItem(event, 'plastic')" onclick="__g3.executeBarter('plastic')" class="storybook-btn bg-white p-2.5 rounded-2xl text-center">
+                <div class="text-2xl">🧴</div>
+                <div class="text-xs sm:text-sm font-black">現代塑膠瓶</div>
+                <div class="text-[11px] font-bold text-stone-500">穿越時空物品？</div>
+              </button>
+            </div>
+
+            <!-- 交換籃 -->
+            <div ondragover="event.preventDefault()" ondrop="__g3.dropTradeItem(event)" class="bg-cream-light border-3 border-dashed border-stone-800 rounded-2xl p-3 text-center space-y-1.5">
+              <div class="text-sm font-black text-coral-dark">🧺 商人交換籃（點擊或拖曳上方物品來交換）</div>
+              <div id="t4-trade-result" class="text-xs sm:text-sm font-bold text-stone-800">
+                商人：「我們從海外帶來了閃亮的藍色玻璃環與紅色瑪瑙珠串，你有什麼好東西可以交換嗎？」
+              </div>
+              <div id="t4-earned-items" class="flex flex-wrap justify-center gap-2 pt-1"></div>
+            </div>
+          </div>
+
+          <!-- 深度思考題 -->
+          <div class="storybook-card bg-white p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="bg-coral-main text-white text-xs font-black px-3 py-1 rounded-xl border-2 border-stone-800">深度思考題</span>
+              <span id="t4-q1-status" class="text-xs font-black px-2 py-0.5 rounded-lg bg-stone-200">待回答</span>
+            </div>
+            <p class="text-sm sm:text-base font-black text-stone-900">
+              「為什麼不同時代的人們，會使用不同材料製作飾品？」
+            </p>
+            <div class="space-y-2">
+              <button onclick="__g3.answerTask4Quiz(false)" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-cream-light text-sm font-bold">
+                A. 因為某一時期的石頭突然全部不見，大家只好隨便撿東西戴
+              </button>
+              <button onclick="__g3.answerTask4Quiz(true)" class="w-full text-left p-2.5 rounded-xl border-2 border-stone-800 hover:bg-coral-light text-sm font-bold">
+                B. 受到材料取得、製作技術、海外文化交流、審美觀與社會需求的影響
+              </button>
+            </div>
+            <div id="t4-q1-feedback" class="hidden text-sm font-bold p-2.5 rounded-xl"></div>
+
+            <div class="flex justify-end pt-2">
+              <button onclick="__g3.navigateTo('final')" class="storybook-btn bg-cream-gold text-stone-900 px-5 py-2.5 rounded-2xl font-black text-base">
+                前往最終挑戰與證書 ➔
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 視圖 5：最終關卡與「史前文化探索家」榮譽證書 -->
+    <!-- =================================================================== -->
+    <section id="view-final" class="hidden space-y-6">
+      <!-- 未集滿 4 枚徽章時的提醒橫幅（仍可作答或返回補齊） -->
+      <div id="final-lock-notice" class="storybook-card bg-cream-light p-5 flex flex-col sm:flex-row items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-3">
+          <span class="text-4xl">🔐</span>
+          <div>
+            <h2 class="text-xl font-black text-stone-900">最終探索家挑戰說明</h2>
+            <p id="final-lock-text" class="text-sm font-bold text-stone-700">
+              集滿四枚任務徽章並通過下方五道綜合挑戰題，就能正式頒發「史前文化探索家」榮譽證書喔！
+            </p>
+          </div>
+        </div>
+        <button onclick="__g3.navigateTo('home')" class="storybook-btn bg-white px-4 py-2 rounded-2xl font-black text-sm shrink-0">
+          返回查看未完成任務
+        </button>
+      </div>
+
+      <!-- 五道綜合選擇題挑戰區 -->
+      <div class="storybook-card bg-white p-5 sm:p-7 space-y-5 no-print">
+        <div class="flex items-center justify-between border-b-3 border-stone-800 pb-3">
+          <h2 class="text-2xl font-black text-stone-900 flex items-center gap-2">
+            <span>📝</span> <span>史前文化探索家 • 五道綜合挑戰</span>
+          </h2>
+          <span id="final-quiz-score" class="bg-jade-light border-2 border-stone-800 px-3 py-1 rounded-xl text-sm font-black text-jade-dark">
+            已答對 0 / 5 題
+          </span>
+        </div>
+
+        <div id="final-questions-container" class="space-y-4">
+          <!-- 由 JS 動態渲染 5 道綜合題 -->
+        </div>
+      </div>
+
+      <!-- 專屬榮譽證書（支援一頁式列印） -->
+      <div id="printable-certificate" class="storybook-card bg-gradient-to-br from-cream-light via-white to-jade-light p-6 sm:p-10 text-center space-y-5 relative overflow-hidden">
+        <!-- 證書四角裝飾 -->
+        <div class="flex justify-between items-center text-3xl sm:text-4xl">
+          <span>🌿</span>
+          <span class="bg-jade-main text-white border-3 border-stone-800 px-6 py-1.5 rounded-full text-lg sm:text-xl font-black tracking-widest">
+            榮譽探險證書
+          </span>
+          <span>⛵</span>
+        </div>
+
+        <h2 class="text-3xl sm:text-5xl font-black text-stone-900 tracking-wide">
+          史前文化探索家
+        </h2>
+
+        <!-- 學生自訂姓名輸入框 -->
+        <div class="max-w-md mx-auto space-y-1">
+          <label for="cert-student-name" class="block text-sm font-black text-stone-600">請輸入小小考古探險家姓名：</label>
+          <input id="cert-student-name" type="text" placeholder="點此輸入你的名字（例如：王小明）" oninput="__g3.saveStudentName(this.value)" class="w-full text-center text-2xl sm:text-3xl font-black text-jade-dark bg-white/90 border-b-4 border-stone-800 px-4 py-2 rounded-t-xl focus:outline-none focus:bg-cream-gold/30" />
+        </div>
+
+        <!-- 玉寶寶祝賀語 -->
+        <div id="cert-congrats-banner" class="max-w-2xl mx-auto bg-white/90 border-3 border-stone-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-3 text-left">
+          <span class="text-4xl shrink-0">💎</span>
+          <p id="cert-commentary" class="text-sm sm:text-base font-bold text-stone-800 leading-relaxed">
+            完成四個探索任務與五道綜合挑戰後，玉寶寶將為你簽署專屬探險評語！
+          </p>
+        </div>
+
+        <!-- 四枚考古徽章展示 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
+          <div id="cert-slot-1" class="bg-white/80 border-3 border-dashed border-stone-400 rounded-2xl p-3 flex flex-col items-center">
+            <span class="text-3xl grayscale opacity-40" id="cert-slot-icon-1">🏔️</span>
+            <span class="text-sm font-black mt-1 text-stone-500" id="cert-slot-name-1">尋玉小尖兵</span>
+          </div>
+          <div id="cert-slot-2" class="bg-white/80 border-3 border-dashed border-stone-400 rounded-2xl p-3 flex flex-col items-center">
+            <span class="text-3xl grayscale opacity-40" id="cert-slot-icon-2">⛵</span>
+            <span class="text-sm font-black mt-1 text-stone-500" id="cert-slot-name-2">海上航行家</span>
+          </div>
+          <div id="cert-slot-3" class="bg-white/80 border-3 border-dashed border-stone-400 rounded-2xl p-3 flex flex-col items-center">
+            <span class="text-3xl grayscale opacity-40" id="cert-slot-icon-3">🔬</span>
+            <span class="text-sm font-black mt-1 text-stone-500" id="cert-slot-name-3">考古科學家</span>
+          </div>
+          <div id="cert-slot-4" class="bg-white/80 border-3 border-dashed border-stone-400 rounded-2xl p-3 flex flex-col items-center">
+            <span class="text-3xl grayscale opacity-40" id="cert-slot-icon-4">💎</span>
+            <span class="text-sm font-black mt-1 text-stone-500" id="cert-slot-name-4">史前時尚達人</span>
+          </div>
+        </div>
+
+        <div class="pt-2 text-sm sm:text-base font-black text-stone-700 flex flex-wrap justify-center gap-6">
+          <span>頒發單位：臺灣史前文化探究實驗室</span>
+          <span>完成日期：<span id="cert-date-display"></span></span>
+        </div>
+
+        <!-- 列印與重新探險按鈕 -->
+        <div class="pt-4 flex flex-wrap justify-center gap-4 no-print">
+          <button onclick="window.print()" class="storybook-btn bg-jade-main hover:bg-green-500 text-white px-6 py-3 rounded-2xl font-black text-lg flex items-center gap-2">
+            <span>🖨️ 列印證書</span>
+          </button>
+          <button onclick="__g3.confirmResetFromCert()" class="storybook-btn bg-coral-main hover:bg-orange-400 text-white px-6 py-3 rounded-2xl font-black text-lg flex items-center gap-2">
+            <span>🔄 重新探險</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-6 text-center text-xs sm:text-sm font-bold text-stone-600 no-print">
+    國小五、六年級社會科探究式學習網頁 • 《臺灣玉的海上冒險：穿越南島的千年寶藏》
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JavaScript 互動邏輯與狀態管理 -->
+  <!-- ===================================================================== -->
+  </div></template>
+<script type="text/plain" id="g3js">window.__g3=(function(){const __g3ready=f=>f();
+const STORAGE_KEY = 'taiwan_jade_adventure_v1';
+
+    // 預設完整狀態
+    const defaultState = {
+      currentView: 'home',
+      studentName: '',
+      badges: { 1: false, 2: false, 3: false, 4: false },
+      task1: { mapFound: false, quizSolved: false },
+      task2: { q1Solved: false, q2Solved: false, sailStep: 0 },
+      task3: { scanned: false, cluesPlaced: [], quizSolved: false },
+      task4: { eraNeoVisited: true, eraIronVisited: false, tradedItems: [], quizSolved: false },
+      finalQuiz: { solved: [false, false, false, false, false] }
+    };
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...defaultState,
+            ...parsed,
+            badges: { ...defaultState.badges, ...(parsed.badges || {}) },
+            task1: { ...defaultState.task1, ...(parsed.task1 || {}) },
+            task2: { ...defaultState.task2, ...(parsed.task2 || {}) },
+            task3: { ...defaultState.task3, ...(parsed.task3 || {}) },
+            task4: { ...defaultState.task4, ...(parsed.task4 || {}) },
+            finalQuiz: { ...defaultState.finalQuiz, ...(parsed.finalQuiz || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('無法讀取 localStorage，使用預設狀態', e);
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('無法儲存至 localStorage', e);
+      }
+    }
+
+    // 提示通知框
+    let toastTimeout = null;
+    function showToast(msg, emoji = '✨') {
+      const banner = __g3doc.getElementById('toast-banner');
+      __g3doc.getElementById('toast-text').textContent = msg;
+      __g3doc.getElementById('toast-emoji').textContent = emoji;
+      banner.classList.remove('hidden');
+      banner.classList.add('pop-in');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3800);
+    }
+
+    // =====================================================================
+    // 頁面導覽切換
+    // =====================================================================
+    const viewTitles = {
+      home: '探險起點（首頁）',
+      task1: '任務一：地質與玉石圖鑑',
+      task2: '任務二：環南海流通地圖',
+      task3: '任務三：科學鑑識實驗室',
+      task4: '任務四：時尚換裝與市集',
+      final: '最終挑戰與榮譽證書'
+    };
+
+    function navigateTo(viewId) {
+      appState.currentView = viewId;
+      saveState();
+
+      ['home', 'task1', 'task2', 'task3', 'task4', 'final'].forEach(v => {
+        const el = __g3doc.getElementById(`view-${v}`);
+        if (el) el.classList.toggle('hidden', v !== viewId);
+      });
+
+      __g3doc.getElementById('header-view-name').textContent = viewTitles[viewId] || '探險起點';
+      __g3doc.host.scrollTo({ top: 0, behavior: 'smooth' });
+      syncAllUI();
+    }
+
+    // =====================================================================
+    // 徽章解鎖與 UI 同步
+    // =====================================================================
+    const badgeNames = {
+      1: '尋玉小尖兵',
+      2: '海上航行家',
+      3: '考古科學家',
+      4: '史前時尚達人'
+    };
+    const badgeEmojis = { 1: '🏔️', 2: '⛵', 3: '🔬', 4: '💎' };
+
+    function awardBadge(num) {
+      if (appState.badges[num]) return;
+      appState.badges[num] = true;
+      saveState();
+      syncAllUI();
+      showToast(`太棒了！你獲得了「${badgeNames[num]}」考古徽章！`, badgeEmojis[num]);
+    }
+
+    function syncAllUI() {
+      const count = Object.values(appState.badges).filter(Boolean).length;
+      __g3doc.getElementById('header-progress-text').textContent = `進度 ${count}/4`;
+      __g3doc.getElementById('header-progress-bar').style.width = `${(count / 4) * 100}%`;
+
+      for (let i = 1; i <= 4; i++) {
+        const unlocked = appState.badges[i];
+        // 頂部導覽徽章
+        const topBtn = __g3doc.getElementById(`top-badge-${i}`);
+        if (unlocked) {
+          topBtn.className = 'px-2 py-1 rounded-xl border-2 border-stone-800 bg-cream-gold text-stone-900 text-xs sm:text-sm font-black flex items-center gap-1 shadow-sm';
+        } else {
+          topBtn.className = 'px-2 py-1 rounded-xl border-2 border-dashed border-stone-400 bg-stone-100 text-stone-400 text-xs sm:text-sm font-black flex items-center gap-1';
+        }
+
+        // 首頁卡片狀態
+        const homeStatus = __g3doc.getElementById(`home-card-status-${i}`);
+        if (homeStatus) {
+          homeStatus.textContent = unlocked ? '🏅 已獲徽章' : '未完成';
+          homeStatus.className = unlocked
+            ? 'text-xs font-black px-2.5 py-1 rounded-full bg-cream-gold border-2 border-stone-800 text-stone-900'
+            : 'text-xs font-black px-2.5 py-1 rounded-full bg-white border-2 border-stone-800 text-stone-600';
+        }
+
+        // 證書徽章槽
+        const certSlot = __g3doc.getElementById(`cert-slot-${i}`);
+        const certIcon = __g3doc.getElementById(`cert-slot-icon-${i}`);
+        const certName = __g3doc.getElementById(`cert-slot-name-${i}`);
+        if (certSlot) {
+          if (unlocked) {
+            certSlot.className = 'bg-white border-3 border-stone-800 rounded-2xl p-3 flex flex-col items-center shadow-sm';
+            certIcon.classList.remove('grayscale', 'opacity-40');
+            certName.classList.remove('text-stone-500');
+            certName.classList.add('text-stone-900');
+          } else {
+            certSlot.className = 'bg-white/80 border-3 border-dashed border-stone-400 rounded-2xl p-3 flex flex-col items-center';
+            certIcon.classList.add('grayscale', 'opacity-40');
+            certName.classList.add('text-stone-500');
+          }
+        }
+      }
+
+      // 同步任務一狀態
+      if (appState.task1.mapFound) {
+        __g3doc.getElementById('t1-map-check').textContent = '✅ 已找到豐田';
+        __g3doc.getElementById('t1-map-check').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+        __g3doc.getElementById('fengtian-pin').setAttribute('fill', '#16a34a');
+      }
+      if (appState.task1.quizSolved) {
+        __g3doc.getElementById('t1-quiz-check').textContent = '✅ 已答對';
+        __g3doc.getElementById('t1-quiz-check').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+      }
+
+      // 同步任務二狀態
+      if (appState.task2.q1Solved) {
+        __g3doc.getElementById('t2-q1-status').textContent = '✅ 已答對';
+        __g3doc.getElementById('t2-q1-status').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+      }
+      if (appState.task2.q2Solved) {
+        __g3doc.getElementById('t2-q2-status').textContent = '✅ 已答對';
+        __g3doc.getElementById('t2-q2-status').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+      }
+
+      // 同步任務三狀態
+      __g3doc.getElementById('t3-clues-count').textContent = `已收集 ${appState.task3.cluesPlaced.length} / 3 張線索`;
+      renderPlacedClues();
+      if (appState.task3.cluesPlaced.length === 3) {
+        __g3doc.getElementById('t3-forensic-report').classList.remove('hidden');
+      }
+      if (appState.task3.quizSolved) {
+        __g3doc.getElementById('t3-q1-status').textContent = '✅ 已答對';
+        __g3doc.getElementById('t3-q1-status').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+      }
+
+      // 同步任務四狀態
+      __g3doc.getElementById('t4-trade-count').textContent = `已完成 ${appState.task4.tradedItems.length} / 2 次交換`;
+      renderEarnedItems();
+      if (appState.task4.quizSolved) {
+        __g3doc.getElementById('t4-q1-status').textContent = '✅ 已答對';
+        __g3doc.getElementById('t4-q1-status').className = 'text-xs font-black px-2 py-0.5 rounded-lg bg-jade-light text-jade-dark';
+      }
+
+      // 同步最終關卡與證書
+      updateFinalCertificateStatus();
+    }
+
+    // =====================================================================
+    // 教師模式控制面板
+    // =====================================================================
+    let teacherAnswersVisible = false;
+    function toggleTeacherDrawer(open) {
+      const drawer = __g3doc.getElementById('teacher-drawer');
+      const backdrop = __g3doc.getElementById('teacher-drawer-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function toggleTeacherAnswers() {
+      teacherAnswersVisible = !teacherAnswersVisible;
+      __g3doc.getElementById('teacher-answers-panel').classList.toggle('hidden', !teacherAnswersVisible);
+      __g3doc.getElementById('toggle-answers-label').textContent = teacherAnswersVisible ? '隱藏各關解答' : '顯示各關解答';
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('目前瀏覽器視窗不支援自動全螢幕，可按 F11 切換！', '🖥️');
+        });
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    function confirmResetProgress() {
+      __g3doc.getElementById('reset-confirm-bar').classList.remove('hidden');
+    }
+    function cancelResetProgress() {
+      __g3doc.getElementById('reset-confirm-bar').classList.add('hidden');
+    }
+    function executeResetProgress() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      appState = JSON.parse(JSON.stringify(defaultState));
+      saveState();
+      cancelResetProgress();
+      toggleTeacherDrawer(false);
+      __g3rebuild();
+    }
+
+    function confirmResetFromCert() {
+      toggleTeacherDrawer(true);
+      confirmResetProgress();
+    }
+
+    // =====================================================================
+    // 任務一邏輯：地質時間滑桿、玉石圖鑑、地圖找點與選擇題
+    // =====================================================================
+    function handleGeologySlider(val) {
+      const v = parseInt(val, 10);
+      const badge = __g3doc.getElementById('t1-stage-badge');
+      const caption = __g3doc.getElementById('t1-geology-caption');
+      const mineBtn = __g3doc.getElementById('t1-clickable-mine');
+
+      // 板塊向中央擠壓位移
+      const shift = (v / 100) * 36;
+      __g3doc.getElementById('t1-left-plate').setAttribute('transform', `translate(${shift}, 0)`);
+      __g3doc.getElementById('t1-right-plate').setAttribute('transform', `translate(${-shift}, 0)`);
+
+      // 山脈與玉礦脈向上抬升
+      const liftY = 165 - (v / 100) * 45;
+      __g3doc.getElementById('t1-mountain-group').setAttribute('transform', `translate(250, ${liftY})`);
+      const veinLift = 12 - (v / 100) * 26;
+      __g3doc.getElementById('t1-jade-vein').setAttribute('transform', `translate(0, ${veinLift})`);
+
+      if (v < 35) {
+        badge.textContent = '階段 1：深部變質形成玉石';
+        caption.innerHTML = '🔍 <strong>階段 1（地底深處）：</strong>在數百萬年前，地底深處的蛇紋岩與富含礦物質的熱液發生漫長的「變質作用」，緩慢孕育出臺灣軟玉（閃玉），此時玉礦還深深埋在地底下！';
+        mineBtn.classList.add('hidden');
+      } else if (v < 80) {
+        badge.textContent = '階段 2：板塊碰撞地質抬升';
+        caption.innerHTML = '⛰️ <strong>階段 2（地質抬升）：</strong>歐亞板塊與菲律賓海板塊持續互相推擠，使花東縱谷一帶的岩層發生褶皺與抬升，原本深埋地底的含玉岩層逐步被推往較淺處！';
+        mineBtn.classList.add('hidden');
+      } else {
+        badge.textContent = '階段 3：侵蝕露頭現身！';
+        caption.innerHTML = '✨ <strong>階段 3（礦床露頭）：</strong>經過風化與溪水長期侵蝕表層岩石後，珍貴的<strong>花蓮壽豐豐田玉礦</strong>終於露出地表附近！快點擊發光礦區開啟圖鑑！';
+        mineBtn.classList.remove('hidden');
+      }
+    }
+
+    const jadeSpecimens = [
+      {
+        title: '1. 豐田玉石原礦（軟玉/閃玉）',
+        color: '顏色與質地：呈現深淺不一的翠綠、墨綠或黃綠色，帶有溫潤的油脂光澤與細密纖維狀結構，韌性極高不易碎裂。',
+        use: '用途：史前工匠開採後進行切割、鑽孔與磨製的原始石材。',
+        value: '考古價值：因含有獨特礦物與化學特徵，成為追蹤史前貿易路線的關鍵證據。',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><polygon points="50,12 85,36 74,84 22,86 15,40" fill="#16a34a" stroke="#292524" stroke-width="3"/><polygon points="50,12 64,46 30,52 15,40" fill="#4ade80" opacity="0.7"/></svg>`
+      },
+      {
+        title: '2. 拋光玉料與玉芯（廢料）',
+        color: '顏色與質地：經過砂岩與水不斷研磨後，呈現半透明的清亮翠綠色，表面光滑。',
+        use: '用途：製作玉環、玉玦時，以管狀竹管加砂水鑽孔後留下的圓柱狀「玉芯」與切割玉料。',
+        value: '考古價值：在花蓮平林等遺址發現大量玉廢料，證明當地曾是史前大型玉器加工場！',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="24" y="24" width="52" height="52" rx="10" fill="#22c55e" stroke="#292524" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="#dcfce7" stroke="#292524" stroke-width="2.5"/></svg>`
+      },
+      {
+        title: '3. 人獸形玉玦（耳飾）',
+        color: '顏色與質地：精選色澤均勻、透光度佳的優質豐田軟玉雕琢而成。',
+        use: '用途：史前人類佩戴於耳垂的裝飾品，造型為雙人並肩、頭頂一隻動物。',
+        value: '考古價值：在臺東卑南遺址與新北十三行遺址皆有發現，見證臺灣島內南北族群的密切交流！',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="26" y="16" width="16" height="42" rx="4" fill="#16a34a" stroke="#292524" stroke-width="2.5"/><rect x="58" y="16" width="16" height="42" rx="4" fill="#16a34a" stroke="#292524" stroke-width="2.5"/><path d="M20 62 Q50 50 80 62 L72 82 L28 82 Z" fill="#0d9488" stroke="#292524" stroke-width="2.5"/></svg>`
+      },
+      {
+        title: '4. 幾字形玉耳飾（海外常見款）',
+        color: '顏色與質地：青綠色豐田玉磨製，造型宛如國字「幾」字或雙獸首對稱耳飾。',
+        use: '用途：佩戴於耳部的精美飾品，象徵配戴者的審美與社會身分。',
+        value: '考古價值：在菲律賓、越南、泰國等地廣泛出土，且經科學分析證實原料來自臺灣花蓮！',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><path d="M35 25 L35 65 Q35 80 50 80 Q65 80 65 65 L65 25" fill="none" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/><path d="M22 25 L42 25 M58 25 L78 25" stroke="#292524" stroke-width="4" stroke-linecap="round"/></svg>`
+      },
+      {
+        title: '5. 玉管珠（串飾）',
+        color: '顏色與質地：細長圓管狀的翠綠玉珠，中央貫穿極細的孔洞。',
+        use: '用途：用麻線串連成項鍊或胸飾，多件組合佩戴。',
+        value: '考古價值：顯示史前工匠已掌握精密的鑽孔與研磨工藝，並作為珍貴交換品流通於環南海地區。',
+        svg: `<svg viewBox="0 0 100 100" class="w-24 h-24"><rect x="38" y="15" width="24" height="70" rx="8" fill="#16a34a" stroke="#292524" stroke-width="3"/><ellipse cx="50" cy="18" rx="6" ry="3" fill="#065f46"/></svg>`
+      }
+    ];
+
+    function openJadeEncyclopedia() {
+      __g3doc.getElementById('jade-modal').classList.remove('hidden');
+      showJadeSpecimen(0);
+    }
+    function closeJadeEncyclopedia() {
+      __g3doc.getElementById('jade-modal').classList.add('hidden');
+    }
+    function showJadeSpecimen(idx) {
+      const item = jadeSpecimens[idx];
+      __g3doc.getElementById('jade-spec-svg').innerHTML = item.svg;
+      __g3doc.getElementById('jade-spec-title').textContent = item.title;
+      __g3doc.getElementById('jade-spec-color').textContent = item.color;
+      __g3doc.getElementById('jade-spec-use').textContent = item.use;
+      __g3doc.getElementById('jade-spec-value').textContent = item.value;
+
+      __g3doc.querySelectorAll('.jade-spec-btn').forEach((btn, i) => {
+        btn.classList.toggle('bg-jade-light', i === idx);
+        btn.classList.toggle('bg-white', i !== idx);
+      });
+    }
+
+    function checkTaiwanMapSpot(region) {
+      const fb = __g3doc.getElementById('t1-map-feedback');
+      if (region === 'fengtian') {
+        appState.task1.mapFound = true;
+        saveState();
+        fb.className = 'text-sm font-bold text-jade-dark bg-jade-light p-3 rounded-xl border-2 border-jade-main';
+        fb.innerHTML = '🎉 <strong>答對了！</strong>就是臺灣東部的<strong>「花蓮縣壽豐鄉豐田地區」</strong>（花東縱谷板塊碰撞帶）！';
+        checkTask1Completion();
+      } else {
+        const hints = {
+          north: '🧭 這裡是臺灣北部喔！線索：豐田玉礦位在臺灣「東部」板塊交界帶，再往東南方找找看！',
+          central: '🧭 這裡是臺灣中部山區喔！線索：請往中央山脈東側的花東縱谷尋找「東」字標記！',
+          south: '🧭 這裡是臺灣南部喔！線索：再往東北方沿著東部海岸線找找看「花蓮壽豐」！'
+        };
+        fb.className = 'text-sm font-bold text-coral-dark bg-coral-light p-3 rounded-xl border-2 border-coral-main';
+        fb.textContent = hints[region];
+      }
+      syncAllUI();
+    }
+
+    function checkTask1Quiz(choice) {
+      const fb = __g3doc.getElementById('t1-quiz-feedback');
+      fb.classList.remove('hidden');
+      if (choice === 'B') {
+        appState.task1.quizSolved = true;
+        saveState();
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main';
+        fb.textContent = '🌟 完全正確！玉石先在深部經歷漫長熱液變質形成，再透過板塊擠壓抬升與侵蝕露出地表。';
+        checkTask1Completion();
+      } else {
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+        fb.textContent = '💡 線索提示：玉石需要地底深處的高溫熱液變質才能形成，且產區高度集中於花蓮豐田喔！再試一次！';
+      }
+      syncAllUI();
+    }
+
+    function checkTask1Completion() {
+      if (appState.task1.mapFound && appState.task1.quizSolved) {
+        awardBadge(1);
+      }
+    }
+
+    // =====================================================================
+    // 任務二邏輯：環南海地圖縮放拖曳、地標探索、帆船航行與問答
+    // =====================================================================
+    let mapScale = 1;
+    let mapPanX = 0;
+    let mapPanY = 0;
+    let isDraggingMap = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function applyMapTransform() {
+      const svg = __g3doc.getElementById('scs-map-svg');
+      svg.style.transform = `translate(${mapPanX}px, ${mapPanY}px) scale(${mapScale})`;
+    }
+
+    function zoomSouthChinaSea(delta) {
+      mapScale = Math.min(2.2, Math.max(0.8, +(mapScale + delta).toFixed(2)));
+      applyMapTransform();
+    }
+
+    function resetMapPanZoom() {
+      mapScale = 1;
+      mapPanX = 0;
+      mapPanY = 0;
+      applyMapTransform();
+    }
+
+    // 綁定地圖滑鼠與觸控拖曳事件
+    __g3ready(() => {
+      const viewport = __g3doc.getElementById('scs-map-viewport');
+      if (viewport) {
+        viewport.addEventListener('mousedown', (e) => {
+          isDraggingMap = true;
+          dragStartX = e.clientX - mapPanX;
+          dragStartY = e.clientY - mapPanY;
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDraggingMap) return;
+          mapPanX = e.clientX - dragStartX;
+          mapPanY = e.clientY - dragStartY;
+          applyMapTransform();
+        });
+        window.addEventListener('mouseup', () => {
+          isDraggingMap = false;
+        });
+
+        viewport.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDraggingMap = true;
+            dragStartX = e.touches[0].clientX - mapPanX;
+            dragStartY = e.touches[0].clientY - mapPanY;
+          }
+        }, { passive: true });
+        viewport.addEventListener('touchmove', (e) => {
+          if (!isDraggingMap || e.touches.length !== 1) return;
+          mapPanX = e.touches[0].clientX - dragStartX;
+          mapPanY = e.touches[0].clientY - dragStartY;
+          applyMapTransform();
+        }, { passive: true });
+        viewport.addEventListener('touchend', () => {
+          isDraggingMap = false;
+        });
+      }
+    });
+
+    const scsNodesData = {
+      fengtian: {
+        icon: '🏔️',
+        title: '花蓮壽豐豐田玉礦（玉石重要產地）',
+        desc: '臺灣軟玉的重要產區。史前工匠在此開採玉材或加工成半成品，透過島內與跨海交流網絡傳播至各地。'
+      },
+      peinan: {
+        icon: '🗿',
+        title: '臺東卑南遺址（史前玉器文化探索點）',
+        desc: '出土大量精美的雙人獸形玉玦、玉管珠與玉環，顯示史前東部族群擁有高度發達的玉器工藝與交流活動。'
+      },
+      shisanhang: {
+        icon: '🏺',
+        title: '新北十三行遺址（鐵器時代與外來交流點）',
+        desc: '不僅出土與東部相似的人獸形玉玦，還發現許多玻璃環、瑪瑙珠與煉鐵遺跡，是觀察史前島內外交流的重要窗口！'
+      },
+      philippines: {
+        icon: '🏝️',
+        title: '菲律賓呂宋與巴拉望群島',
+        desc: '隔著巴士海峽與臺灣相望。多處考古遺址出土了使用臺灣豐田玉製作的幾字形耳飾與玉珠，是跨海交流的重要證據。'
+      },
+      vietnam: {
+        icon: '⛵',
+        title: '越南沙螢文化區（中南半島沿海）',
+        desc: '在越南中部沿海的史前遺址中，考古學家發現了雙獸首玉耳飾等文物，經成分分析顯示原料與臺灣豐田玉相符！'
+      },
+      thailand: {
+        icon: '🧭',
+        title: '泰國南部遺址（環南海交流遠端）',
+        desc: '泰國南部亦出土了原料源自臺灣的玉器與加工廢料，顯示當時環南海地區存在廣泛的工藝與物資交流網絡。'
+      }
+    };
+
+    function selectScsNode(key) {
+      const info = scsNodesData[key];
+      __g3doc.getElementById('scs-node-icon').textContent = info.icon;
+      __g3doc.getElementById('scs-node-title').textContent = info.title;
+      __g3doc.getElementById('scs-node-desc').textContent = info.desc;
+    }
+
+    function answerTask2Q1(choice) {
+      const fb = __g3doc.getElementById('t2-q1-feedback');
+      fb.classList.remove('hidden');
+      if (choice === 'B') {
+        appState.task2.q1Solved = true;
+        saveState();
+        fb.className = 'text-sm font-bold p-3 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main leading-relaxed';
+        fb.innerHTML = '🎉 <strong>答對了！</strong>史前人群透過航海技術、沿岸移動與不同群體之間的交換逐步傳播玉石。不過考古學家也提醒：具體航線與中間交換節點，仍需依出土證據持續研究，並非只有單一固定航線喔！';
+        checkTask2Completion();
+      } else {
+        fb.className = 'text-sm font-bold p-3 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+        fb.textContent = choice === 'A'
+          ? '💡 線索提示：3000 年前還沒有發明飛機喔！想想看史前海洋民族會用什麼交通方式？'
+          : '💡 線索提示：玉石比水重，丟進海裡會直接沉下去，必須靠人類的航海與交換才能跨海喔！';
+      }
+      syncAllUI();
+    }
+
+    const sailStops = [
+      { x: 35, text: '⛵ 【起航】雙體帆船從臺灣東部海岸出發，船上載著珍貴的豐田玉料與飾品。' },
+      { x: 135, text: '🌬️ 【季風與海流提示】史前航海者觀察季節風向與黑潮等洋流變化，借用自然力量航向南方島嶼！' },
+      { x: 235, text: '🥥 【島嶼補給站】船隊停靠在巴士海峽與呂宋島沿岸補給淡水與食物，並與當地部落進行物品交換。' },
+      { x: 325, text: '🤝 【群體間接交換事件】玉器透過不同島嶼與沿海群體多次轉手交換，一步步傳播到越南與泰國！' }
+    ];
+
+    function advanceSailingStep() {
+      appState.task2.sailStep = (appState.task2.sailStep + 1) % sailStops.length;
+      saveState();
+      const stop = sailStops[appState.task2.sailStep];
+      __g3doc.getElementById('mini-sailing-ship').setAttribute('transform', `translate(${stop.x}, 65)`);
+      __g3doc.getElementById('sail-event-log').textContent = stop.text;
+    }
+
+    function answerTask2Q2(isCorrect) {
+      const fb = __g3doc.getElementById('t2-q2-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        appState.task2.q2Solved = true;
+        saveState();
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main';
+        fb.textContent = '🌟 太棒了！你理解了「直接交易」與「間接交換」的差別！很多物品是透過鄰近族群一站接一站轉手傳播到遠方的。';
+        checkTask2Completion();
+      } else {
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+        fb.textContent = '💡 再想想看：就像接力賽跑一樣，A 部落換給 B 部落，B 部落再換給 C 部落，這叫做什麼交換呢？';
+      }
+      syncAllUI();
+    }
+
+    function checkTask2Completion() {
+      if (appState.task2.q1Solved && appState.task2.q2Solved) {
+        awardBadge(2);
+      }
+    }
+
+    // =====================================================================
+    // 任務三邏輯：電子微探儀掃描、線索卡拖放配對與選擇題
+    // =====================================================================
+    function startLabAnalysis() {
+      const btn = __g3doc.getElementById('t3-scan-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ 正在進行教學模擬掃描...';
+      __g3doc.getElementById('t3-laser-left').classList.remove('hidden');
+      __g3doc.getElementById('t3-laser-right').classList.remove('hidden');
+
+      setTimeout(() => {
+        appState.task3.scanned = true;
+        saveState();
+
+        __g3doc.getElementById('t3-laser-left').classList.add('hidden');
+        __g3doc.getElementById('t3-laser-right').classList.add('hidden');
+
+        __g3doc.getElementById('t3-sample-left-data').classList.remove('hidden');
+        __g3doc.getElementById('t3-sample-right-data').classList.remove('hidden');
+        __g3doc.getElementById('t3-spec-line1').setAttribute('opacity', '1');
+        __g3doc.getElementById('t3-spec-line2').setAttribute('opacity', '1');
+        __g3doc.getElementById('t3-spec-caption').textContent = '✅ 教學模擬比對結果：兩組樣本之礦物與微量元素特徵高度相符！';
+        __g3doc.getElementById('t3-spec-caption').className = 'text-xs font-black text-emerald-400';
+
+        btn.textContent = '✅ 分析掃描已完成';
+        showToast('掃描完成！請將下方三張線索卡放入證據分析區！', '🔬');
+      }, 1500);
+    }
+
+    function dragClue(ev, num) {
+      ev.dataTransfer.setData('text/plain', String(num));
+    }
+
+    function dropClue(ev) {
+      ev.preventDefault();
+      const num = parseInt(ev.dataTransfer.getData('text/plain'), 10);
+      if (num) placeClueCard(num);
+    }
+
+    const clueLabels = {
+      1: '👀 線索一：外觀與顏色特徵',
+      2: '⚗️ 線索二：礦物組成與化學特徵',
+      3: '📍 線索三：出土位置與考古脈絡'
+    };
+
+    function placeClueCard(num) {
+      if (!appState.task3.cluesPlaced.includes(num)) {
+        appState.task3.cluesPlaced.push(num);
+        saveState();
+        syncAllUI();
+        if (appState.task3.cluesPlaced.length === 3) {
+          showToast('三張線索卡全部收集完成！成功解鎖鑑識報告！', '📋');
+          checkTask3Completion();
+        }
+      }
+    }
+
+    function renderPlacedClues() {
+      const container = __g3doc.getElementById('t3-placed-clues');
+      const hint = __g3doc.getElementById('t3-drop-hint');
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (appState.task3.cluesPlaced.length > 0) {
+        hint.classList.add('hidden');
+      } else {
+        hint.classList.remove('hidden');
+      }
+
+      appState.task3.cluesPlaced.forEach(num => {
+        const tag = document.createElement('span');
+        tag.className = 'pop-in bg-white border-2 border-stone-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-stone-900 shadow-sm';
+        tag.textContent = clueLabels[num];
+        container.appendChild(tag);
+
+        const sourceCard = __g3doc.getElementById(`clue-card-${num}`);
+        if (sourceCard) sourceCard.classList.add('opacity-40');
+      });
+    }
+
+    function answerTask3Quiz(choice) {
+      const fb = __g3doc.getElementById('t3-q1-feedback');
+      fb.classList.remove('hidden');
+      if (choice === 'B') {
+        appState.task3.quizSolved = true;
+        saveState();
+        fb.className = 'text-sm font-bold p-3 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main leading-relaxed';
+        fb.textContent = '🎉 完全正確！不同地區都可能有綠色石頭或相似造型，必須結合礦物與化學成分分析、地質資料與考古出土脈絡，才能科學地評估原料來源！';
+        checkTask3Completion();
+      } else {
+        fb.className = 'text-sm font-bold p-3 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+        fb.textContent = '💡 線索提示：光看顏色或造型很容易看走眼，考古學家需要像偵探一樣結合「科學成分分析」與「考古脈絡」多重證據喔！';
+      }
+      syncAllUI();
+    }
+
+    function checkTask3Completion() {
+      if (appState.task3.cluesPlaced.length === 3 && appState.task3.quizSolved) {
+        awardBadge(3);
+      }
+    }
+
+    // =====================================================================
+    // 任務四邏輯：時代時尚換裝秀、以物易物市集與深度思考題
+    // =====================================================================
+    function switchEraOutfit(era) {
+      const btnNeo = __g3doc.getElementById('t4-era-neo');
+      const btnIron = __g3doc.getElementById('t4-era-iron');
+      const accBtns = __g3doc.getElementById('t4-accessory-buttons');
+      const infoBox = __g3doc.getElementById('t4-accessory-info');
+
+      if (era === 'neo') {
+        appState.task4.eraNeoVisited = true;
+        btnNeo.className = 'storybook-btn bg-jade-main text-white px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm';
+        btnIron.className = 'storybook-btn bg-white text-stone-800 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm';
+
+        __g3doc.getElementById('wear-jade-ear').setAttribute('opacity', '1');
+        __g3doc.getElementById('wear-jade-neck').setAttribute('opacity', '1');
+        __g3doc.getElementById('wear-glass-set').setAttribute('opacity', '0');
+        __g3doc.getElementById('wear-agate-neck').setAttribute('opacity', '0');
+
+        accBtns.innerHTML = `
+          <button onclick="__g3.equipAccessory('jade-ear')" class="storybook-btn bg-jade-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">🌿 穿戴：人獸形玉玦耳飾</button>
+          <button onclick="__g3.equipAccessory('jade-neck')" class="storybook-btn bg-jade-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">🌿 穿戴：豐田玉管珠項鍊</button>
+        `;
+        infoBox.className = 'bg-jade-light/50 border-2 border-stone-800 rounded-xl p-3 text-xs sm:text-sm font-bold text-stone-800 leading-relaxed';
+        infoBox.innerHTML = '📌 <strong>新石器時代線索：</strong>主要使用花蓮豐田軟玉雕琢耳飾、玉環與玉管珠，展現精湛的本地磨玉工藝。';
+      } else {
+        appState.task4.eraIronVisited = true;
+        btnIron.className = 'storybook-btn bg-ocean-main text-white px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm';
+        btnNeo.className = 'storybook-btn bg-white text-stone-800 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm';
+
+        __g3doc.getElementById('wear-jade-ear').setAttribute('opacity', '0');
+        __g3doc.getElementById('wear-jade-neck').setAttribute('opacity', '0');
+        __g3doc.getElementById('wear-glass-set').setAttribute('opacity', '1');
+        __g3doc.getElementById('wear-agate-neck').setAttribute('opacity', '1');
+
+        accBtns.innerHTML = `
+          <button onclick="__g3.equipAccessory('glass-set')" class="storybook-btn bg-ocean-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">🔵 穿戴：藍色玻璃環與耳飾</button>
+          <button onclick="__g3.equipAccessory('agate-neck')" class="storybook-btn bg-coral-light p-2.5 rounded-xl text-left text-xs sm:text-sm font-black">🔴 穿戴：進口紅色瑪瑙珠串</button>
+        `;
+        infoBox.className = 'bg-ocean-light/50 border-2 border-stone-800 rounded-xl p-3 text-xs sm:text-sm font-bold text-stone-800 leading-relaxed';
+        infoBox.innerHTML = '📌 <strong>鐵器時代線索：</strong>如北部十三行遺址出土許多色彩鮮豔的玻璃環與瑪瑙珠。當時臺灣尚未自行生產玻璃，顯示與海外貿易網絡交流頻繁（與早期玉器使用時間亦有重疊）。';
+      }
+      saveState();
+      checkTask4Completion();
+    }
+
+    function equipAccessory(type) {
+      const infoBox = __g3doc.getElementById('t4-accessory-info');
+      const details = {
+        'jade-ear': '🌿 <strong>人獸形玉玦耳飾：</strong>材質為花蓮豐田軟玉，常見於卑南與十三行等遺址，代表精湛的史前玉雕工藝。',
+        'jade-neck': '🌿 <strong>豐田玉管珠項鍊：</strong>將玉材磨成細管並鑽孔串連，是新石器時代深受歡迎的裝飾品。',
+        'glass-set': '🔵 <strong>藍色玻璃環與耳飾：</strong>需要高溫燒製技術，由海外貿易傳入臺灣（如十三行遺址出土文物），色澤晶瑩剔透！',
+        'agate-neck': '🔴 <strong>紅色瑪瑙珠串：</strong>瑪瑙產於海外地區，透過跨海貿易輸入臺灣，展現鐵器時代多元的飾品審美風尚。'
+      };
+      infoBox.innerHTML = details[type] || '';
+    }
+
+    function dragTradeItem(ev, itemKey) {
+      ev.dataTransfer.setData('text/plain', itemKey);
+    }
+
+    function dropTradeItem(ev) {
+      ev.preventDefault();
+      const key = ev.dataTransfer.getData('text/plain');
+      if (key) executeBarter(key);
+    }
+
+    function executeBarter(itemKey) {
+      const resBox = __g3doc.getElementById('t4-trade-result');
+      if (itemKey === 'plastic') {
+        resBox.className = 'text-xs sm:text-sm font-bold text-coral-dark bg-coral-light p-2 rounded-xl';
+        resBox.textContent = '😅 商人搖搖頭：「這是兩千年後的現代塑膠瓶！史前時代還沒有塑膠，請換成當時的陶器或獸皮試試看！」';
+        return;
+      }
+
+      if (!appState.task4.tradedItems.includes(itemKey)) {
+        appState.task4.tradedItems.push(itemKey);
+        saveState();
+      }
+
+      // 自動切換為鐵器時代展示換得的新飾品
+      switchEraOutfit('iron');
+
+      resBox.className = 'text-xs sm:text-sm font-bold text-jade-dark bg-jade-light p-2 rounded-xl';
+      if (itemKey === 'pottery') {
+        resBox.innerHTML = '🤝 <strong>交換成功！</strong>你用「幾何印紋陶器」換到了<strong>【海外傳入的藍色玻璃環】</strong>！這代表十三行人透過工藝特產，與渡海商隊進行了跨文化物資交流！';
+      } else if (itemKey === 'fur') {
+        resBox.innerHTML = '🤝 <strong>交換成功！</strong>你用「處理好的獸皮」換到了<strong>【進口紅色瑪瑙珠串】</strong>！瑪瑙與玻璃珠成為鐵器時代聚落居民喜愛的新興飾品！';
+      }
+
+      syncAllUI();
+      checkTask4Completion();
+    }
+
+    function renderEarnedItems() {
+      const box = __g3doc.getElementById('t4-earned-items');
+      if (!box) return;
+      box.innerHTML = '';
+      appState.task4.tradedItems.forEach(k => {
+        const span = document.createElement('span');
+        span.className = 'pop-in bg-white border-2 border-stone-800 px-3 py-1 rounded-full text-xs font-black';
+        span.textContent = k === 'pottery' ? '🔵 已換得：進口玻璃環' : '🔴 已換得：進口瑪瑙珠串';
+        box.appendChild(span);
+      });
+    }
+
+    function answerTask4Quiz(isCorrect) {
+      const fb = __g3doc.getElementById('t4-q1-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        appState.task4.quizSolved = true;
+        saveState();
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main';
+        fb.textContent = '🌟 太棒了！飾品材料的變化反映了技術進步、海外交流擴大以及人們不同的審美與社會需求。';
+        checkTask4Completion();
+      } else {
+        fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+        fb.textContent = '💡 線索提示：想想看，為什麼以前不會做玻璃，後來卻能戴到玻璃與瑪瑙？這跟「海外交流」與「技術」有什麼關係呢？';
+      }
+      syncAllUI();
+    }
+
+    function checkTask4Completion() {
+      if (appState.task4.eraIronVisited && appState.task4.tradedItems.length >= 2 && appState.task4.quizSolved) {
+        awardBadge(4);
+      }
+    }
+
+    // =====================================================================
+    // 最終關卡：五道綜合選擇題與「史前文化探索家」證書
+    // =====================================================================
+    const finalQuestions = [
+      {
+        q: '1. 臺灣史前遺址中發現的軟玉（閃玉）器物，其原料主要產於臺灣哪一個地區？',
+        options: ['A. 花蓮縣壽豐鄉豐田地區', 'B. 臺北市陽明山地區', 'C. 澎湖群島玄武岩區'],
+        ans: 0,
+        hint: '💡 提示：位在臺灣東部花東縱谷板塊碰撞帶喔！'
+      },
+      {
+        q: '2. 距今約 3000 年前，在沒有汽船與飛機的情況下，臺灣玉最可能是如何傳播到東南亞的？',
+        options: ['A. 靠玉石自己順著海水漂浮過去', 'B. 透過史前航海、沿岸移動及不同群體之間的交換逐步傳播', 'C. 靠現代貨輪從高雄港直接運送'],
+        ans: 1,
+        hint: '💡 提示：史前南島語族擁有精湛的航海技術與交換網絡！'
+      },
+      {
+        q: '3. 關於史前物品的「直接交換」與「間接交換」，下列哪一項說明最正確？',
+        options: ['A. 兩者完全一樣，都是產地的人親自送到買家手上', 'B. 間接交換是指物品經過多個群體或島嶼多次轉手，逐步傳到遠方', 'C. 史前時代只能用新臺幣購買，不能以物易物'],
+        ans: 1,
+        hint: '💡 提示：想想看接力賽跑，物品經由好幾站部落轉手交換！'
+      },
+      {
+        q: '4. 考古學家如何科學地判斷東南亞出土的玉器原料可能來自臺灣？',
+        options: ['A. 只憑肉眼看它們都是綠色的就下定論', 'B. 結合礦物組成、化學成分分析、地質資料與考古出土脈絡等多重證據', 'C. 拿起來秤秤看重量一不一樣'],
+        ans: 1,
+        hint: '💡 提示：回想任務三的電子微探儀與三張線索卡！'
+      },
+      {
+        q: '5. 到了鐵器時代（如十三行文化），玻璃環與瑪瑙珠飾開始流行，這反映了什麼歷史現象？',
+        options: ['A. 當時臺灣已經有很多大型現代玻璃工廠', 'B. 反映與海外貿易網絡交流頻繁，引進新的工藝材料與多元審美文化', 'C. 全世界的所有玉石都在一夕之間消失'],
+        ans: 1,
+        hint: '💡 提示：當時臺灣尚未自行製作玻璃，這些飾品大多透過海外交流傳入！'
+      }
+    ];
+
+    function renderFinalQuestions() {
+      const container = __g3doc.getElementById('final-questions-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      finalQuestions.forEach((item, idx) => {
+        const isSolved = appState.finalQuiz.solved[idx];
+        const card = document.createElement('div');
+        card.className = 'bg-cream-light/50 border-3 border-stone-800 rounded-2xl p-4 space-y-2.5';
+
+        const header = document.createElement('div');
+        header.className = 'flex items-center justify-between gap-2';
+        header.innerHTML = `
+          <span class="font-black text-base sm:text-lg text-stone-900">${item.q}</span>
+          <span class="shrink-0 text-xs font-black px-2.5 py-1 rounded-xl ${isSolved ? 'bg-jade-main text-white' : 'bg-white border border-stone-800'}">
+            ${isSolved ? '✅ 已答對' : '待挑戰'}
+          </span>
+        `;
+        card.appendChild(header);
+
+        const optsGrid = document.createElement('div');
+        optsGrid.className = 'grid grid-cols-1 md:grid-cols-3 gap-2';
+
+        const fb = document.createElement('div');
+        fb.className = isSolved
+          ? 'text-sm font-bold p-2.5 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main'
+          : 'hidden text-sm font-bold p-2.5 rounded-xl';
+        if (isSolved) fb.textContent = '🎉 答對了！你已掌握這個重要考古概念！';
+
+        item.options.forEach((optText, optIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'text-left p-3 rounded-xl bg-white border-2 border-stone-800 hover:bg-cream-gold/40 text-sm font-bold transition';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            fb.classList.remove('hidden');
+            if (optIdx === item.ans) {
+              appState.finalQuiz.solved[idx] = true;
+              saveState();
+              fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-jade-light text-jade-dark border-2 border-jade-main';
+              fb.textContent = '🎉 答對了！太厲害了！';
+              renderFinalQuestions();
+              updateFinalCertificateStatus();
+            } else {
+              fb.className = 'text-sm font-bold p-2.5 rounded-xl bg-coral-light text-coral-dark border-2 border-coral-main';
+              fb.textContent = item.hint;
+            }
+          };
+          optsGrid.appendChild(btn);
+        });
+
+        card.appendChild(optsGrid);
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+    }
+
+    function saveStudentName(val) {
+      appState.studentName = val;
+      saveState();
+    }
+
+    function updateFinalCertificateStatus() {
+      const badgeCount = Object.values(appState.badges).filter(Boolean).length;
+      const quizCount = appState.finalQuiz.solved.filter(Boolean).length;
+
+      const scoreEl = __g3doc.getElementById('final-quiz-score');
+      if (scoreEl) scoreEl.textContent = `已答對 ${quizCount} / 5 題`;
+
+      const nameInput = __g3doc.getElementById('cert-student-name');
+      if (nameInput && nameInput.value !== appState.studentName) {
+        nameInput.value = appState.studentName;
+      }
+
+      const commentary = __g3doc.getElementById('cert-commentary');
+      const lockText = __g3doc.getElementById('final-lock-text');
+
+      if (badgeCount === 4 && quizCount === 5) {
+        if (commentary) {
+          commentary.innerHTML = '🎉 <strong>玉寶寶：「恭喜你！你已經解開臺灣玉的千年秘密，成為真正的史前文化探索家！」</strong><br/>你完整掌握了花蓮豐田玉的地質故事、環南海海洋交流、科學鑑識方法與鐵器時代飾品文化！';
+        }
+        if (lockText) {
+          lockText.textContent = '🏆 恭喜全數通關！快輸入你的姓名並點擊下方「列印證書」保存榮譽吧！';
+        }
+      } else {
+        if (commentary) {
+          commentary.textContent = `目前進度：已收集 ${badgeCount}/4 枚考古徽章、答對 ${quizCount}/5 題最終挑戰。集滿全部徽章與題目即可解鎖完整探索家評語！`;
+        }
+      }
+    }
+
+    // 初始化日期與畫面
+    __g3ready(() => {
+      const today = new Date();
+      const dateStr = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`;
+      const dateEl = __g3doc.getElementById('cert-date-display');
+      if (dateEl) dateEl.textContent = dateStr;
+
+      renderFinalQuestions();
+      navigateTo(appState.currentView || 'home');
+    });
+  
+return {advanceSailingStep,answerTask2Q1,answerTask2Q2,answerTask3Quiz,answerTask4Quiz,applyMapTransform,awardBadge,cancelResetProgress,checkTaiwanMapSpot,checkTask1Completion,checkTask1Quiz,checkTask2Completion,checkTask3Completion,checkTask4Completion,closeJadeEncyclopedia,confirmResetFromCert,confirmResetProgress,dragClue,dragTradeItem,dropClue,dropTradeItem,equipAccessory,executeBarter,executeResetProgress,handleGeologySlider,loadState,navigateTo,openJadeEncyclopedia,placeClueCard,renderEarnedItems,renderFinalQuestions,renderPlacedClues,resetMapPanZoom,saveState,saveStudentName,selectScsNode,showJadeSpecimen,showToast,startLabAnalysis,switchEraOutfit,syncAllUI,toggleFullScreen,toggleTeacherAnswers,toggleTeacherDrawer,updateFinalCertificateStatus,zoomSouthChinaSea};})();</script>
+<!--/G3-->
 <template id="g2tpl"><style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,.g2scroll{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Zen Maru Gothic,Noto Sans TC,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}.g2body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-4{margin-top:1rem;margin-bottom:1rem}.mb-1{margin-bottom:.25rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.mt-12{margin-top:3rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-24{height:6rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-full{height:100%}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.rotate-180{--tw-rotate:180deg}.rotate-180,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scroll-mt-24{scroll-margin-top:6rem}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-x-4>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem*var(--tw-space-x-reverse));margin-left:calc(1rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-20>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(5rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b-2{border-bottom-width:2px}.border-b-4{border-bottom-width:4px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-t-4{border-top-width:4px}.border-t-8{border-top-width:8px}.border-dashed{border-style:dashed}.border-earth-amber{--tw-border-opacity:1;border-color:rgb(230 162 60/var(--tw-border-opacity,1))}.border-earth-amber\/60{border-color:rgba(230,162,60,.6)}.border-earth-brown\/10{border-color:rgba(74,53,37,.1)}.border-earth-brown\/15{border-color:rgba(74,53,37,.15)}.border-earth-brown\/20{border-color:rgba(74,53,37,.2)}.border-earth-brown\/30{border-color:rgba(74,53,37,.3)}.border-earth-brownLight\/40{border-color:rgba(122,95,75,.4)}.border-earth-clay{--tw-border-opacity:1;border-color:rgb(217 119 66/var(--tw-border-opacity,1))}.border-earth-clay\/30{border-color:rgba(217,119,66,.3)}.border-earth-forest{--tw-border-opacity:1;border-color:rgb(58 107 84/var(--tw-border-opacity,1))}.border-earth-forest\/30{border-color:rgba(58,107,84,.3)}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-red-300{--tw-border-opacity:1;border-color:rgb(252 165 165/var(--tw-border-opacity,1))}.border-red-400{--tw-border-opacity:1;border-color:rgb(248 113 113/var(--tw-border-opacity,1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-earth-amber{--tw-bg-opacity:1;background-color:rgb(230 162 60/var(--tw-bg-opacity,1))}.bg-earth-amber\/20{background-color:rgba(230,162,60,.2)}.bg-earth-bg{--tw-bg-opacity:1;background-color:rgb(250 247 242/var(--tw-bg-opacity,1))}.bg-earth-brown{--tw-bg-opacity:1;background-color:rgb(74 53 37/var(--tw-bg-opacity,1))}.bg-earth-brown\/95{background-color:rgba(74,53,37,.95)}.bg-earth-clay{--tw-bg-opacity:1;background-color:rgb(217 119 66/var(--tw-bg-opacity,1))}.bg-earth-clay\/10{background-color:rgba(217,119,66,.1)}.bg-earth-clay\/15{background-color:rgba(217,119,66,.15)}.bg-earth-clay\/30{background-color:rgba(217,119,66,.3)}.bg-earth-forest{--tw-bg-opacity:1;background-color:rgb(58 107 84/var(--tw-bg-opacity,1))}.bg-earth-forest\/10{background-color:rgba(58,107,84,.1)}.bg-earth-forest\/15{background-color:rgba(58,107,84,.15)}.bg-earth-sand{--tw-bg-opacity:1;background-color:rgb(239 231 218/var(--tw-bg-opacity,1))}.bg-earth-sand\/60{background-color:hsla(37,40%,90%,.6)}.bg-earth-sand\/70{background-color:hsla(37,40%,90%,.7)}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231/var(--tw-bg-opacity,1))}.bg-green-50{--tw-bg-opacity:1;background-color:rgb(240 253 244/var(--tw-bg-opacity,1))}.bg-green-50\/60{background-color:rgba(240,253,244,.6)}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/90{background-color:hsla(0,0%,100%,.9)}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-earth-forest\/10{--tw-gradient-from:rgba(58,107,84,.1) var(--tw-gradient-from-position);--tw-gradient-to:rgba(58,107,84,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-earth-sand{--tw-gradient-from:#efe7da var(--tw-gradient-from-position);--tw-gradient-to:hsla(37,40%,90%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#E8DCCB\]{--tw-gradient-to:#e8dccb var(--tw-gradient-to-position)}.to-earth-bg{--tw-gradient-to:#faf7f2 var(--tw-gradient-to-position)}.to-earth-sand{--tw-gradient-to:#efe7da var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-7{padding-left:1.75rem;padding-right:1.75rem}.px-8{padding-left:2rem;padding-right:2rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-4{padding-bottom:1rem}.pt-2{padding-top:.5rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-sans{font-family:Zen Maru Gothic,Noto Sans TC,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-7xl{font-size:4.5rem;line-height:1}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-earth-bg{--tw-text-opacity:1;color:rgb(250 247 242/var(--tw-text-opacity,1))}.text-earth-brown{--tw-text-opacity:1;color:rgb(74 53 37/var(--tw-text-opacity,1))}.text-earth-brownLight{--tw-text-opacity:1;color:rgb(122 95 75/var(--tw-text-opacity,1))}.text-earth-clay{--tw-text-opacity:1;color:rgb(217 119 66/var(--tw-text-opacity,1))}.text-earth-forest{--tw-text-opacity:1;color:rgb(58 107 84/var(--tw-text-opacity,1))}.text-earth-sand\/90{color:hsla(37,40%,90%,.9)}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52/var(--tw-text-opacity,1))}.text-green-900{--tw-text-opacity:1;color:rgb(20 83 45/var(--tw-text-opacity,1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38/var(--tw-text-opacity,1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-red-900{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-4{text-decoration-thickness:4px}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-75{opacity:.75}.opacity-80{opacity:.8}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_5px_0_\#213D2F\]{--tw-shadow:0 5px 0 #213d2f;--tw-shadow-colored:0 5px 0 var(--tw-shadow-color)}.shadow-\[0_5px_0_\#213D2F\],.shadow-\[0_5px_0_\#9E4A1E\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_5px_0_\#9E4A1E\]{--tw-shadow:0 5px 0 #9e4a1e;--tw-shadow-colored:0 5px 0 var(--tw-shadow-color)}.shadow-\[0_6px_0_\#213D2F\]{--tw-shadow:0 6px 0 #213d2f;--tw-shadow-colored:0 6px 0 var(--tw-shadow-color)}.shadow-\[0_6px_0_\#213D2F\],.shadow-\[0_6px_0_\#2E2016\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_0_\#2E2016\]{--tw-shadow:0 6px 0 #2e2016;--tw-shadow-colored:0 6px 0 var(--tw-shadow-color)}.shadow-\[0_6px_0_\#9E4A1E\]{--tw-shadow:0 6px 0 #9e4a1e;--tw-shadow-colored:0 6px 0 var(--tw-shadow-color)}.shadow-\[0_6px_0_\#9E4A1E\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.selection\:bg-earth-amber\/30 ::-moz-selection{background-color:rgba(230,162,60,.3)}.selection\:bg-earth-amber\/30 ::selection{background-color:rgba(230,162,60,.3)}.selection\:bg-earth-amber\/30::-moz-selection{background-color:rgba(230,162,60,.3)}.selection\:bg-earth-amber\/30::selection{background-color:rgba(230,162,60,.3)}.hover\:border-earth-amber:hover{--tw-border-opacity:1;border-color:rgb(230 162 60/var(--tw-border-opacity,1))}.hover\:border-earth-clay:hover{--tw-border-opacity:1;border-color:rgb(217 119 66/var(--tw-border-opacity,1))}.hover\:border-earth-forest:hover{--tw-border-opacity:1;border-color:rgb(58 107 84/var(--tw-border-opacity,1))}.hover\:bg-earth-brown:hover{--tw-bg-opacity:1;background-color:rgb(74 53 37/var(--tw-bg-opacity,1))}.hover\:bg-earth-brownLight:hover{--tw-bg-opacity:1;background-color:rgb(122 95 75/var(--tw-bg-opacity,1))}.hover\:bg-earth-clay:hover{--tw-bg-opacity:1;background-color:rgb(217 119 66/var(--tw-bg-opacity,1))}.hover\:bg-earth-clay\/60:hover{background-color:rgba(217,119,66,.6)}.hover\:bg-earth-clayDark:hover{--tw-bg-opacity:1;background-color:rgb(184 92 42/var(--tw-bg-opacity,1))}.hover\:bg-earth-forest:hover{--tw-bg-opacity:1;background-color:rgb(58 107 84/var(--tw-bg-opacity,1))}.hover\:bg-earth-forestDark:hover{--tw-bg-opacity:1;background-color:rgb(42 79 61/var(--tw-bg-opacity,1))}.hover\:bg-earth-sand:hover{--tw-bg-opacity:1;background-color:rgb(239 231 218/var(--tw-bg-opacity,1))}.hover\:bg-yellow-400:hover{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.hover\:text-earth-amber:hover{--tw-text-opacity:1;color:rgb(230 162 60/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:col-span-2{grid-column:span 2/span 2}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:self-center{align-self:center}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}}@media (min-width:768px){.md\:col-span-4{grid-column:span 4/span 4}.md\:col-span-8{grid-column:span 8/span 8}.md\:h-20{height:5rem}.md\:h-28{height:7rem}.md\:w-28{width:7rem}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:space-y-28>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(7rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(7rem*var(--tw-space-y-reverse))}.md\:p-10{padding:2.5rem}.md\:p-8{padding:2rem}.md\:py-16{padding-top:4rem;padding-bottom:4rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}
 
         /* 平滑滾動與自訂動畫 */
@@ -1203,7 +3477,7 @@ document.querySelectorAll('.hit').forEach(p=>p.addEventListener('click',()=>{con
 
 
 // 拉頁寬度：右緣停在灰色時代框左邊（扣掉箭頭寬度）
-const fitDrw=()=>{try{const st=$('stage').getBoundingClientRect();const pt=svg.createSVGPoint();pt.x=1057;pt.y=300;const p=pt.matrixTransform(svg.getScreenCTM());const w=Math.max(260,Math.round(p.x-st.left-44-16));$('stage').style.setProperty('--dw',w+'px');}catch(e){}};
+const fitDrw=()=>{try{const st=$('stage').getBoundingClientRect();const pt=svg.createSVGPoint();pt.x=1057;pt.y=300;const p=pt.matrixTransform(svg.getScreenCTM());const w=Math.max(260,Math.round(p.x-st.left-44-16));$('stage').style.setProperty('--dw',w+'px');const b=drw.querySelector('.dbody');let ds=.9;drw.style.setProperty('--ds',ds);while(b.scrollHeight>b.clientHeight+1&&ds>.45){ds-=.03;drw.style.setProperty('--ds',ds.toFixed(2));}}catch(e){}};
 addEventListener('resize',fitDrw);
 // 圖卡拉頁
 const CARDS={chipped:[222,12,157,124,1],polished:[422,29,157,107,1],pot:[622,11,157,125,1],iron:[811,33,180,103,1],fire:[56,215,149,52,0],gather:[218,214,118,51,0],fish:[351,214,118,51,0],farm:[483,214,118,51,0],animal:[614,214,182,51,0],trade:[811,215,205,51,0]};
@@ -1237,13 +3511,13 @@ svg.addEventListener('pointerdown',e=>{const im=e.target.closest('.plc image');i
 addEventListener('pointermove',e=>{if(!dg)return;dg.gh.style.left=e.clientX+'px';dg.gh.style.top=e.clientY+'px';});
 addEventListener('pointerup',e=>{if(!dg)return;const d=dg;dg=null;d.gh.remove();drw.classList.remove('fade');const i=panelAt(e.clientX,e.clientY);if(d.from>=0&&i!==d.from)placed[d.from].delete(d.k);if(i>=0)placed[i].add(d.k);clearMarks();drawCards();});
 addEventListener('pointercancel',()=>{if(dg){dg.gh.remove();dg=null;drw.classList.remove('fade');}});
-const show=p=>{if(p=='strata'&&page!='strata'){lay=[0,0,0];pan=[0,0,0];placed=[new Set(),new Set(),new Set()];introSeen=false;done=false;stage.classList.remove('done');g.forEach(e=>{e.classList.remove('flip');const jd=e.querySelector('.jade');if(jd)jd.classList.remove('on');});document.querySelectorAll('.age').forEach(a=>a.classList.remove('on'));clearMarks();drawCards();drw.classList.remove('open');draw();}page=p;$('land').classList.toggle('cur',p=='land');$('clk').classList.toggle('on',p!='land'&&!!t0);document.body.classList.toggle('land',p=='land');$('homeBtn').classList.toggle('cur',p=='land');$('secBtn').classList.toggle('cur',p!='land');$('home').classList.toggle('cur',p=='home');$('sec2').classList.toggle('cur',p=='sec2');document.body.classList.toggle('g2',p=='sec2');if(p=='sec2'){openG2();$('barT').textContent='成為史前文化的守護者';$('secBtn').textContent='第二節';}else if(p!='land'){$('barT').textContent='史前的生活與交流';$('secBtn').textContent='第一節';}$('strata').classList.toggle('cur',p=='strata');document.body.classList.toggle('dark',p=='strata');$('nHome').classList.toggle('cur',p=='home');$('nStrata').classList.toggle('cur',p=='strata');};
-const next=()=>{if(page=='land'||page=='sec2')return;if(page=='home'){if(!shown)shown=true;else{const k=flip.indexOf(0);if(k>=0)flip[k]=1;else return show('strata');}drawH();}else{const k=lay.indexOf(0);if(k>=0){lay[k]=1;draw();}}};
-const back=()=>{if(page=='land'||page=='sec2')return;if(page=='strata'){const k=lay.lastIndexOf(1);if(k>=0){lay[k]=0;draw();}else show('home');}else{const k=flip.lastIndexOf(1);if(k>=0)flip[k]=0;else shown=false;drawH();}};
+const show=p=>{if(p=='strata'&&page!='strata'){lay=[0,0,0];pan=[0,0,0];placed=[new Set(),new Set(),new Set()];introSeen=false;done=false;stage.classList.remove('done');g.forEach(e=>{e.classList.remove('flip');const jd=e.querySelector('.jade');if(jd)jd.classList.remove('on');});document.querySelectorAll('.age').forEach(a=>a.classList.remove('on'));clearMarks();drawCards();drw.classList.remove('open');draw();}page=p;$('land').classList.toggle('cur',p=='land');$('clk').classList.toggle('on',p!='land'&&!!t0);document.body.classList.toggle('land',p=='land');$('homeBtn').classList.toggle('cur',p=='land');$('secBtn').classList.toggle('cur',p!='land');$('home').classList.toggle('cur',p=='home');$('sec2').classList.toggle('cur',p=='sec2');document.body.classList.toggle('g2',p=='sec2');$('sec3').classList.toggle('cur',p=='sec3');document.body.classList.toggle('g3',p=='sec3');if(p=='sec2'){openG2();$('barT').textContent='成為史前文化的守護者';$('secBtn').textContent='第五節';}else if(p=='sec3'){openG3();$('barT').textContent='追尋史前文物的旅行足跡';$('secBtn').textContent='第二節';}else if(p!='land'){$('barT').textContent='史前的生活與交流';$('secBtn').textContent='第一節';}$('strata').classList.toggle('cur',p=='strata');document.body.classList.toggle('dark',p=='strata');$('nHome').classList.toggle('cur',p=='home');$('nStrata').classList.toggle('cur',p=='strata');};
+const next=()=>{if(page=='land'||page=='sec2'||page=='sec3')return;if(page=='home'){if(!shown)shown=true;else{const k=flip.indexOf(0);if(k>=0)flip[k]=1;else return show('strata');}drawH();}else{const k=lay.indexOf(0);if(k>=0){lay[k]=1;draw();}}};
+const back=()=>{if(page=='land'||page=='sec2'||page=='sec3')return;if(page=='strata'){const k=lay.lastIndexOf(1);if(k>=0){lay[k]=0;draw();}else show('home');}else{const k=flip.lastIndexOf(1);if(k>=0)flip[k]=0;else shown=false;drawH();}};
 $('see').onclick=()=>{shown=!shown;if(!shown)flip=[0,0,0];drawH();};
 cards.forEach((c,i)=>c.onclick=()=>{if(i==1&&flip[1])return show('strata');flip[i]=1;drawH();});
-$('homeBtn').onclick=()=>show('land');$('secBtn').onclick=()=>show(page=='sec2'?'sec2':'home');$('nHome').onclick=$('toSec1').onclick=()=>show('home');
-$('toSec2').onclick=()=>show('sec2');
+$('homeBtn').onclick=()=>show('land');$('secBtn').onclick=()=>show(page=='sec2'||page=='sec3'?page:'home');$('nHome').onclick=$('toSec1').onclick=()=>show('home');
+$('toSec2').onclick=()=>show('sec2');$('toSec3').onclick=()=>show('sec3');
 $('nStrata').onclick=()=>show('strata');
 addEventListener('keydown',e=>{
   if($('ov').classList.contains('on')||$('intro').classList.contains('on'))return;
@@ -1266,6 +3540,16 @@ const openG2=()=>{if(g2ok)return;g2ok=true;
   root.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute('href').slice(1);const t=id?root.getElementById(id):null;if(t)t.scrollIntoView({behavior:'smooth',block:'start'});else host.scrollTo({top:0,behavior:'smooth'});});
   const sc=document.createElement('script');sc.textContent=$('g2js').textContent.replace(/<\\\/script/gi,'</script');document.body.append(sc);
 };
+// 第二節：同學網站（獨立 Shadow DOM）
+let g3ok=false;
+const buildG3=()=>{const host=$('g3host'),root=host.shadowRoot||host.attachShadow({mode:'open'});root.innerHTML='';
+  root.append($('g3tpl').content.cloneNode(true));
+  window.__g3doc={host,getElementById:id=>root.getElementById(id),querySelectorAll:q=>root.querySelectorAll(q),querySelector:q=>root.querySelector(q)};
+  const sc=document.createElement('script');sc.textContent=$('g3js').textContent.replace(/<\\\/script/gi,'</script');document.body.append(sc);sc.remove();};
+window.__g3rebuild=()=>{buildG3();$('g3host').scrollTop=0;};
+const openG3=()=>{if(g3ok)return;g3ok=true;
+  if(!document.getElementById('g2font')){const l=document.createElement('link');l.id='g2font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap';document.head.append(l);}
+  buildG3();};
 // 迷你計時鐘
 let t0=0,tick=null;
 const fmt=ms=>{const t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60,p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(m)+':'+p(x);};
@@ -1279,22 +3563,19 @@ const SSH_LIFE='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwQDA
 svg.addEventListener('click',e=>{const im=e.target.closest('#g2 .plc image[data-k="trade"]');if(im&&done){e.stopPropagation();PH=[SSH_LIFE];ph=0;lbShow();}});
 $('lb').onclick=()=>{ph++;lbShow();};
 $('lbX').onclick=e=>{e.stopPropagation();ph=-1;lbShow();};
-// 抽籤：1–25 號，抽完一輪才重複
-const N=25;let drawn=[],busy=false;
-$('go').onclick=()=>{
-  if(busy)return;busy=true;
-  let p=Array.from({length:N},(_,i)=>i+1).filter(x=>!drawn.includes(x));
-  if(!p.length){drawn=[];p=Array.from({length:N},(_,i)=>i+1);}
-  const pick=p[Math.floor(Math.random()*p.length)];
-  const ball=$('ball');$('ov').classList.add('on');ball.classList.remove('hit');ball.classList.add('roll');
-  let k=0;
-  const spin=()=>{
-    if(k++<18){$('num').textContent=1+Math.floor(Math.random()*N);setTimeout(spin,30+k*k*0.6);}
-    else{$('num').textContent=pick;ball.classList.remove('roll');void ball.offsetWidth;ball.classList.add('hit');drawn.push(pick);busy=false;}
-  };
-  spin();
-};
-$('ov').onclick=()=>{if(!busy)$('ov').classList.remove('on');};
+// 抽籤：1–20 號，抽過不重複
+const N=20;let drawn=[],busy=false;
+const lotNote=()=>{const left=N-drawn.length;$('lotNote').textContent=left?'抽過的號碼不會再抽到（還剩 '+left+' 個）':'20 個號碼都抽完了，按「全部重來」';$('lotGo').disabled=!left;};
+$('go').onclick=()=>{$('ov').classList.add('on');lotNote();};
+$('lotGo').onclick=()=>{
+  if(busy)return;const p=Array.from({length:N},(_,i)=>i+1).filter(x=>!drawn.includes(x));if(!p.length)return;busy=true;
+  const pick=p[Math.floor(Math.random()*p.length)],ball=$('ball');ball.classList.remove('hit');ball.classList.add('roll');let k=0;
+  const spin=()=>{if(k++<18){$('num').textContent=1+Math.floor(Math.random()*N);setTimeout(spin,30+k*k*0.6);}
+    else{$('num').textContent=pick;ball.classList.remove('roll');void ball.offsetWidth;ball.classList.add('hit');drawn.push(pick);busy=false;lotNote();}};
+  spin();};
+$('lotReset').onclick=()=>{if(busy)return;drawn=[];$('num').textContent='?';lotNote();};
+$('lotX').onclick=()=>$('ov').classList.remove('on');
+$('ov').onclick=e=>{if(e.target==$('ov'))$('ov').classList.remove('on');};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!busy)$('ov').classList.remove('on');},true);
 }
 </script>
